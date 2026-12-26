@@ -1,8 +1,10 @@
-"""Fail-closed VK wall publisher with native image attachments.
+"""Fail-closed VK wall publisher for scheduled text posts.
 
 Required environment:
-  VK_GROUP_TOKEN, VK_USER_TOKEN, VK_GROUP_ID
-Input: publish/vk-queue.json (only owner-approved items)
+  VK_GROUP_TOKEN, VK_GROUP_ID
+Optional:
+  VK_USER_TOKEN only when an item explicitly includes a cover (legacy upload path).
+Input: publish/vk-queue.json
 State: publish/vk-published-state.json
 """
 from __future__ import annotations
@@ -14,6 +16,7 @@ import time
 import urllib.parse
 import urllib.request
 import uuid
+from datetime import datetime, timezone
 from pathlib import Path
 
 API = "https://api.vk.com/method/"
@@ -104,6 +107,19 @@ def load_json(path: Path, default):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def parse_schedule(item: dict) -> datetime:
+    raw = str(item.get("scheduled_at", "")).strip()
+    if not raw:
+        raise VKError("Queue item has no scheduled_at timestamp")
+    try:
+        scheduled = datetime.fromisoformat(raw.replace("Z", "+00:00"))
+    except ValueError as exc:
+        raise VKError("scheduled_at must be an ISO-8601 timestamp") from exc
+    if scheduled.tzinfo is None:
+        raise VKError("scheduled_at must include an explicit timezone offset")
+    return scheduled.astimezone(timezone.utc)
+
+
 def publish() -> int:
     queue = load_json(QUEUE, {"items": []})
     state = load_json(STATE, {"published": {}})
@@ -114,15 +130,15 @@ def publish() -> int:
         print("NO_APPROVED_ITEMS: queue is empty; nothing published.")
         return 0
     group_token = os.environ.get("VK_GROUP_TOKEN", "")
-    user_token = os.environ.get("VK_USER_TOKEN", "")
     group_id_raw = os.environ.get("VK_GROUP_ID", "")
-    if not group_token or not user_token:
-        print("BLOCKED: VK_GROUP_TOKEN and VK_USER_TOKEN are both required; no API call made.")
+    if not group_token:
+        print("BLOCKED: VK_GROUP_TOKEN is required; no API call made.")
         return 2
     if not group_id_raw.isdigit() or int(group_id_raw) <= 0:
         print("BLOCKED: VK_GROUP_ID must be a positive numeric community ID.")
         return 2
     group_id = int(group_id_raw)
+    now = datetime.now(timezone.utc)
     published = state.setdefault("published", {})
     count = 0
     for item in items:
@@ -135,25 +151,46 @@ def publish() -> int:
         if item.get("status") != "approved" or item.get("approved_by_owner") is not True:
             print(f"BLOCKED_UNAPPROVED: {item_id}; no publication.")
             continue
-        text = str(item.get("text", "")).strip()
-        cover = str(item.get("cover", "")).strip()
-        if not text or not cover:
-            print(f"BLOCKED_INCOMPLETE: {item_id}; text and cover are required.")
+        if item.get("quality_gate_passed") is not True:
+            print(f"BLOCKED_QUALITY_GATE: {item_id}; no publication.")
             continue
-        cover_path = (ROOT / cover).resolve()
-        if ROOT.resolve() not in cover_path.parents:
-            raise VKError("Cover path must stay inside the project directory")
-        attachment = upload_cover(cover_path, group_id, user_token)
-        result = api("wall.post", {
+        text = str(item.get("text", "")).strip()
+        if not text:
+            print(f"BLOCKED_EMPTY_TEXT: {item_id}; no publication.")
+            continue
+        sources = item.get("sources", [])
+        if not isinstance(sources, list) or not sources or any(
+            not isinstance(url, str) or not url.startswith("https://") for url in sources
+        ):
+            print(f"BLOCKED_SOURCES: {item_id}; HTTPS sources are required.")
+            continue
+        try:
+            scheduled_at = parse_schedule(item)
+        except VKError as exc:
+            print(f"BLOCKED_SCHEDULE: {item_id}; {exc}")
+            continue
+        if scheduled_at > now:
+            print(f"NOT_DUE: {item_id} scheduled for {scheduled_at.isoformat()}")
+            continue
+        params = {
             "owner_id": -group_id,
             "from_group": 1,
             "message": text,
-            "attachments": attachment,
-        }, group_token)
+        }
+        cover = str(item.get("cover", "")).strip()
+        if cover:
+            user_token = os.environ.get("VK_USER_TOKEN", "")
+            if not user_token:
+                print(f"BLOCKED_COVER_TOKEN: {item_id}; add preview manually in VK; no post created.")
+                continue
+            cover_path = (ROOT / cover).resolve()
+            if ROOT.resolve() not in cover_path.parents:
+                raise VKError("Cover path must stay inside the project directory")
+            params["attachments"] = upload_cover(cover_path, group_id, user_token)
+        result = api("wall.post", params, group_token)
         post_id = result.get("post_id")
         if not post_id:
             raise VKError("wall.post returned no post_id")
-        # Verify the returned post is retrievable before recording deduplication state.
         verify = api("wall.getById", {"posts": f"-{group_id}_{post_id}"}, group_token)
         if not isinstance(verify, list) or not verify or int(verify[0].get("id", 0)) != int(post_id):
             raise VKError(f"Post {post_id} was created but VK read-back verification failed; inspect wall before retrying")
@@ -161,7 +198,8 @@ def publish() -> int:
             "post_id": int(post_id),
             "url": f"https://vk.ru/wall{-group_id}_{post_id}",
             "published_at_unix": int(time.time()),
-            "attachment": attachment,
+            "scheduled_at": item["scheduled_at"],
+            "attachment": params.get("attachments"),
         }
         STATE.parent.mkdir(parents=True, exist_ok=True)
         STATE.write_text(json.dumps(state, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
