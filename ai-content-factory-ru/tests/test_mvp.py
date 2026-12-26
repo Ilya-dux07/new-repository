@@ -98,6 +98,9 @@ class MVPTests(unittest.TestCase):
                             f"No rejected/unverified claim boundary in: {name}")
             self.assertIn("Рынок: РФ", content, f"Missing RF market scope: {name}")
             self.assertNotIn("требуется проверка / зависит от модели и контекста", content.lower())
+            if name == "c04-online-seller.md":
+                self.assertIn("594815", content)
+                self.assertIn("номер заказа", content.lower())
             if name == "b02-unplug-appliances.md":
                 self.assertIn("87.mchs.gov.ru", content)
                 self.assertIn("42.mchs.gov.ru", content)
