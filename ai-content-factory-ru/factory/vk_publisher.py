@@ -94,6 +94,14 @@ def load_json(path: Path, default):
 
 
 def publish() -> int:
+    queue = load_json(QUEUE, {"items": []})
+    state = load_json(STATE, {"published": {}})
+    items = queue.get("items", [])
+    if not isinstance(items, list):
+        raise VKError("vk-queue.json: items must be a list")
+    if not items:
+        print("NO_APPROVED_ITEMS: queue is empty; nothing published.")
+        return 0
     group_token = os.environ.get("VK_GROUP_TOKEN", "")
     user_token = os.environ.get("VK_USER_TOKEN", "")
     group_id_raw = os.environ.get("VK_GROUP_ID", "")
@@ -104,14 +112,6 @@ def publish() -> int:
         print("BLOCKED: VK_GROUP_ID must be a positive numeric community ID.")
         return 2
     group_id = int(group_id_raw)
-    queue = load_json(QUEUE, {"items": []})
-    state = load_json(STATE, {"published": {}})
-    items = queue.get("items", [])
-    if not isinstance(items, list):
-        raise VKError("vk-queue.json: items must be a list")
-    if not items:
-        print("NO_APPROVED_ITEMS: queue is empty; nothing published.")
-        return 0
     published = state.setdefault("published", {})
     count = 0
     for item in items:
