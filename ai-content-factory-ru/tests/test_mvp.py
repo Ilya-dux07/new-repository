@@ -122,7 +122,7 @@ class MVPTests(unittest.TestCase):
         ]:
             self.assertIn(required.lower(), content.lower())
         self.assertIn("https://", content)
-        self.assertIn("Бюджет: 0 RUB", content)
+        self.assertIn("Budget: 0 RUB", content)
         self.assertIn("no auto-publishing", content.lower())
         self.assertNotIn("status: published", content.lower())
 
