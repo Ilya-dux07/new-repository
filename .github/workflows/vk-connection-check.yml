@@ -61,12 +61,29 @@ jobs:
               print(f"ERROR: VK API {error.get('error_code')}: {error.get('error_msg', 'Unknown error')}")
               sys.exit(1)
 
-          groups = data.get("response", [])
+          result = data.get("response")
+          if isinstance(result, list):
+              groups = result
+          elif isinstance(result, dict):
+              groups = result.get("groups")
+              if groups is None and result.get("id") is not None:
+                  groups = [result]
+          else:
+              groups = None
+
           if not groups:
-              print("ERROR: VK returned no community for this ID.")
+              print("ERROR: VK returned no community for this ID or an unexpected response format.")
               sys.exit(1)
 
-          group = groups[0]
+          group = groups[0] if isinstance(groups, list) else None
+          if not isinstance(group, dict):
+              print("ERROR: VK returned an unexpected community data format.")
+              sys.exit(1)
+
+          if str(group.get("id")) != group_id:
+              print("ERROR: VK returned a different community ID than configured.")
+              sys.exit(1)
+
           print("SUCCESS: VK API connection works.")
           print(f"Community ID: {group.get('id')}")
           print(f"Community name: {group.get('name', '(name unavailable)')}")
