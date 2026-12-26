@@ -24,6 +24,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Install runtime dependencies
+        working-directory: ai-content-factory-ru
+        run: pip install -r requirements.txt
       - name: Validate publisher syntax
         working-directory: ai-content-factory-ru
         run: python -m py_compile factory/vk_publisher.py
