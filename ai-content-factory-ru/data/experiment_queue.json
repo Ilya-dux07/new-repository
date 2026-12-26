@@ -1,52 +1,73 @@
 {
   "project": "AI Content Factory RU",
-  "experiment": "14-day zero-budget niche validation",
+  "experiment": "30-day digital-everyday-life validation",
   "created_at": "2026-12-26",
+  "market": "Russian Federation",
   "status": "ready_for_human_review",
   "rules": {
     "budget_rub": 0,
     "auto_publish": false,
     "human_approval_required": true,
     "posts_per_cluster": 4,
+    "minimum_comparable_posts_per_cluster": 4,
     "success_metrics": [
-      "engagement_per_1000_impressions",
+      "engaged_minutes_per_1000_impressions",
       "follows_per_1000_impressions",
-      "read_or_watch_depth",
-      "production_minutes"
+      "saves_and_shares_per_1000_views",
+      "average_view_duration_and_retention",
+      "production_minutes_per_1000_engaged_minutes"
     ]
   },
   "clusters": [
     {
       "id": "A",
-      "name": "Everyday digital how-tos",
-      "hypothesis": "Searchable, useful explainers can attract repeat readership.",
+      "name": "Smartphone and Android practical help",
+      "hypothesis": "Searchable device problem-solving can earn repeat reads and useful saves.",
       "topics": [
-        "Как проверить, какие приложения имеют доступ к геолокации",
-        "Как навести порядок в уведомлениях, чтобы не пропускать важное",
-        "Как распознать поддельную страницу входа: 7 проверок до ввода пароля",
-        "Как быстро освободить место на смартфоне без сомнительных «чистильщиков»"
+        "Как убрать лишние уведомления на Android и не пропустить важное",
+        "Память телефона заполнена: что безопасно удалить, а что нельзя трогать",
+        "Какие приложения имеют доступ к геолокации и как проверить разрешения",
+        "Почему телефон быстро разряжается: что проверить до замены батареи"
+      ],
+      "topic_status": [
+        "sources_checked",
+        "sources_checked",
+        "sources_checked",
+        "needs_sources"
       ]
     },
     {
       "id": "B",
-      "name": "Home and household explainers",
-      "hypothesis": "Evergreen household checklists are easy to produce and adapt to multiple formats.",
+      "name": "Digital safety and account hygiene",
+      "hypothesis": "Clear safety explainers can generate shares and trust when claims are grounded in primary sources.",
       "topics": [
-        "Чек-лист сезонной проверки окон и уплотнителей",
-        "Какие бытовые приборы действительно стоит отключать из розетки",
-        "Как сравнить режимы стирки: температура, время и расход энергии",
-        "Пять мест дома, где регулярно скапливается пыль, и как упростить уборку"
+        "Как проверить ссылку до ввода пароля: признаки поддельной страницы",
+        "Как отличить настоящее уведомление банка от фишингового сообщения",
+        "Какие разрешения приложений требуют особого внимания",
+        "Как проверить, что фотографии и контакты действительно сохранены"
+      ],
+      "topic_status": [
+        "sources_checked",
+        "needs_sources",
+        "needs_sources",
+        "needs_sources"
       ]
     },
     {
       "id": "C",
-      "name": "Practical consumer literacy",
-      "hypothesis": "Neutral comparison guides can earn saves and shares without affiliate spend.",
+      "name": "Electronics choice and compatibility",
+      "hypothesis": "Neutral compatibility and specification explainers can earn saves and later support relevant partner recommendations.",
       "topics": [
-        "Как сравнить две модели смартфонов по характеристикам, а не рекламным обещаниям",
-        "На какие параметры смотреть при выборе пауэрбанка",
-        "Как читать условия бесплатного пробного периода до оформления подписки",
-        "Чек-лист проверки продавца и товара перед онлайн-покупкой"
+        "USB-C и USB Power Delivery: почему разъём не гарантирует быструю зарядку",
+        "Как сравнивать характеристики смартфонов без рекламных обещаний",
+        "Как читать маркировку пауэрбанка и не путать mAh с числом зарядок",
+        "Как выбрать зарядное устройство по совместимости, а не по мощности на коробке"
+      ],
+      "topic_status": [
+        "sources_checked",
+        "sources_checked",
+        "sources_checked",
+        "needs_sources"
       ]
     }
   ],
@@ -57,6 +78,8 @@
     "impressions": null,
     "opens_or_views": null,
     "average_read_or_watch_seconds": null,
+    "engaged_minutes": null,
+    "viewing_hours": null,
     "saves": null,
     "shares": null,
     "comments": null,
