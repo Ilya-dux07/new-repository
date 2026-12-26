@@ -7,6 +7,7 @@ from factory.niches import rank_niches
 from factory.generator import make_brief, build_batch
 from factory.config import paid_actions_allowed
 from factory.router import ProviderRouter
+from factory.visuals import generate_covers, render_cover
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -174,6 +175,31 @@ class MVPTests(unittest.TestCase):
         ]:
             self.assertTrue(path.exists(), f"Missing strategic artifact: {path}")
             self.assertGreater(path.stat().st_size, 1000)
+
+    def test_generated_visuals_are_valid_and_escape_untrusted_text(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            drafts = [
+                {"id": "safe-01", "title": "Проверка <ссылки> & пароля", "cluster_id": "B"},
+                {"id": "safe-02", "title": "USB-C и выбор зарядки", "cluster_id": "C"},
+            ]
+            assets = generate_covers(drafts, Path(tmp))
+            self.assertEqual(len(assets), 2)
+            for asset_id in assets:
+                path = Path(tmp) / f"{asset_id}.svg"
+                root = ET.parse(path).getroot()
+                self.assertEqual(root.tag, "{http://www.w3.org/2000/svg}svg")
+                self.assertTrue(root.find("{http://www.w3.org/2000/svg}title") is not None)
+            self.assertIn("&lt;ссылки&gt;", (Path(tmp) / "safe-01.svg").read_text(encoding="utf-8"))
+
+    def test_current_experiment_queue_matches_selected_niche(self):
+        queue = json.loads((ROOT / "data" / "experiment_queue.json").read_text(encoding="utf-8"))
+        self.assertEqual(queue["experiment"], "30-day digital-everyday-life validation")
+        self.assertEqual([c["id"] for c in queue["clusters"]], ["A", "B", "C"])
+        self.assertTrue(all(len(c["topics"]) == 4 for c in queue["clusters"]))
+        self.assertIn("Android", queue["clusters"][0]["name"])
+        self.assertIn("safety", queue["clusters"][1]["name"].lower())
+        self.assertIn("electronics", queue["clusters"][2]["name"].lower())
+        self.assertFalse(queue["rules"]["auto_publish"])
 
 if __name__ == "__main__":
     unittest.main()
