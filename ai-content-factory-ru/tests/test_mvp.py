@@ -216,6 +216,14 @@ class MVPTests(unittest.TestCase):
         self.assertFalse(queue["rules"]["auto_publish"])
 
 
+    def test_automated_quality_gate_fails_closed_on_incomplete_editorial_packs(self):
+        from factory.quality_gate import evaluate_all
+        result = evaluate_all()
+        self.assertEqual(result["total"], 12)
+        self.assertEqual(result["eligible_count"], 0)
+        self.assertEqual(result["blocked_count"], 12)
+        self.assertTrue(all(item["reasons"] for item in result["items"]))
+
     def test_dzen_staging_bundle_excludes_unapproved_editorial_packs(self):
         from factory.dzen_feed import build
         with tempfile.TemporaryDirectory() as tmp:
