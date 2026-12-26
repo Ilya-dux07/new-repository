@@ -15,9 +15,13 @@ CHANNEL_DESCRIPTION = "Практические инструкции о смар
 
 
 def section(markdown, heading):
-    match = re.search(rf"^##?\s+{re.escape(heading)}[^\n]*\n(.*?)(?=^##?\s+|\Z)",
-                      markdown, re.MULTILINE | re.DOTALL | re.IGNORECASE)
-    return match.group(1).strip() if match else ""
+    lines = markdown.splitlines()
+    start = next((i for i, line in enumerate(lines)
+                  if line.startswith("#") and heading.lower() in line.lower()), None)
+    if start is None:
+        return ""
+    end = next((i for i in range(start + 1, len(lines)) if lines[i].startswith("#")), len(lines))
+    return "\n".join(lines[start + 1:end]).strip()
 
 
 def markdown_to_html(source):
