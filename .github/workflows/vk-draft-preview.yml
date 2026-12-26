@@ -1,0 +1,51 @@
+name: ТЕХНОБЫТ — подготовить черновики VK (без публикации)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: technobyt-draft-preview
+  cancel-in-progress: false
+
+jobs:
+  prepare-preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Получить код
+        uses: actions/checkout@v4
+
+      - name: Установить Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Проверить проект
+        working-directory: ai-content-factory-ru
+        run: python -m unittest discover -s tests -v
+
+      - name: Подготовить редакционные черновики
+        working-directory: ai-content-factory-ru
+        env:
+          MAX_PAID_SPEND_RUB: "0"
+          PROVIDER_MODE: "mock"
+        run: python -m factory.run
+
+      - name: Сохранить предпросмотр как артефакт
+        uses: actions/upload-artifact@v4
+        with:
+          name: technobyt-draft-preview
+          path: |
+            docs/data/latest.json
+            docs/assets/generated-covers/
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Зафиксировать границы безопасности
+        run: |
+          echo "Черновики и SVG подготовлены."
+          echo "VK API не вызывался; токен не использовался."
+          echo "Публикация не выполнялась; требуется ручная проверка и одобрение владельца."
