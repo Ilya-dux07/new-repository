@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1590 400" role="img" aria-labelledby="title desc">
+<title id="title">Понятно о технике и быте — обложка сообщества</title><desc id="desc">Обложка сообщества о цифровом быте и понятных инструкциях.</desc>
+<rect width="1590" height="400" fill="#101827"/><circle cx="1360" cy="120" r="300" fill="#17324a"/><circle cx="1550" cy="390" r="190" fill="#1e4653"/>
+<text x="100" y="110" fill="#38D6C0" font-family="Arial,sans-serif" font-size="24" font-weight="700" letter-spacing="5">ЦИФРОВОЙ БЫТ</text>
+<text x="100" y="210" fill="#FFFFFF" font-family="Arial,sans-serif" font-size="62" font-weight="800">ПОНЯТНО О ТЕХНИКЕ</text>
+<text x="100" y="285" fill="#FFFFFF" font-family="Arial,sans-serif" font-size="62" font-weight="800">И БЫТЕ</text>
+<text x="104" y="345" fill="#C6D5DF" font-family="Arial,sans-serif" font-size="27">Разбираемся в технике простым языком</text>
+<rect x="1100" y="64" width="190" height="280" rx="28" fill="#E8F4F5"/><rect x="1118" y="86" width="154" height="236" rx="18" fill="#20394C"/><rect x="1150" y="120" width="90" height="14" rx="7" fill="#38D6C0"/><rect x="1140" y="160" width="110" height="62" rx="12" fill="#31566A"/><circle cx="1173" cy="191" r="15" fill="#F7C65C"/><rect x="1198" y="181" width="36" height="8" rx="4" fill="#E8F4F5"/><rect x="1198" y="197" width="25" height="6" rx="3" fill="#A8C0C9"/><rect x="1140" y="238" width="110" height="58" rx="12" fill="#38D6C0"/>
+</svg>
