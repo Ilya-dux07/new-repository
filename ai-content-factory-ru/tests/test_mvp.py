@@ -7,6 +7,8 @@ from factory.generator import make_brief, build_batch
 from factory.config import paid_actions_allowed
 from factory.router import ProviderRouter
 
+ROOT = Path(__file__).resolve().parents[1]
+
 class MVPTests(unittest.TestCase):
     def test_niches_are_ranked(self):
         ranked = rank_niches()
@@ -42,6 +44,27 @@ class MVPTests(unittest.TestCase):
         self.assertEqual({d["cluster_id"] for d in drafts}, {"A", "B", "C"})
         self.assertTrue(all(d["human_approval_required"] for d in drafts))
         self.assertTrue(all(d["metrics"]["impressions"] is None for d in drafts))
+
+    def test_provider_neutral_prompt_pack_is_complete(self):
+        prompt_files = [
+            ROOT / "docs" / "prompts" / "00-editorial-system-prompt.md",
+            ROOT / "docs" / "prompts" / "10-article-prompt.md",
+            ROOT / "docs" / "prompts" / "20-social-post-prompt.md",
+            ROOT / "docs" / "prompts" / "30-short-video-prompt.md",
+        ]
+        for path in prompt_files:
+            self.assertTrue(path.exists(), f"Missing prompt: {path}")
+            self.assertGreater(path.stat().st_size, 500)
+        for path in prompt_files[1:]:
+            self.assertIn("00-editorial-system-prompt.md", path.read_text(encoding="utf-8"))
+
+    def test_editorial_quality_gate_has_fact_check_and_human_release(self):
+        path = ROOT / "docs" / "operations" / "editorial-quality-gate.md"
+        content = path.read_text(encoding="utf-8")
+        for required in ["claims register", "первич", "ready_for_editor_review", "approved", "published", "85/100"]:
+            self.assertIn(required.lower(), content.lower())
+        self.assertIn("[ ]", content)
+        self.assertIn("владельцем", content.lower())
 
 if __name__ == "__main__":
     unittest.main()
