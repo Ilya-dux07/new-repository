@@ -125,6 +125,17 @@ class MVPTests(unittest.TestCase):
         self.assertIn("Budget: 0 RUB", content)
         self.assertIn("no auto-publishing", content.lower())
         self.assertNotIn("status: published", content.lower())
+        assets = [
+            "notifications-flow.svg", "cache-vs-storage.svg",
+            "phishing-checklist.svg"
+        ]
+        asset_dir = ROOT / "docs" / "channel-launch" / "assets"
+        for name in assets:
+            asset = asset_dir / name
+            self.assertTrue(asset.exists(), f"Missing original visual asset: {name}")
+            svg = asset.read_text(encoding="utf-8")
+            self.assertIn("<svg", svg)
+            self.assertIn("<title", svg)
 
     def test_editorial_quality_gate_has_fact_check_and_human_release(self):
         path = ROOT / "docs" / "operations" / "editorial-quality-gate.md"
