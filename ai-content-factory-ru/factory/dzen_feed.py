@@ -10,6 +10,7 @@ import xml.etree.ElementTree as ET
 import cairosvg
 
 from .visuals import render_cover
+from .quality_gate import evaluate_pack
 
 ROOT = Path(__file__).resolve().parents[1]
 PACKS = ROOT / "docs" / "editorial-packs"
@@ -56,19 +57,11 @@ def approved_packs():
     for path in sorted(PACKS.glob("*.md")):
         if path.name.lower() == "readme.md":
             continue
+        report = evaluate_pack(path)
+        if not report["eligible"]:
+            continue
         content = path.read_text(encoding="utf-8")
-        status_line = next((x for x in content.splitlines() if x.startswith("- Статус:")), "")
-        final_line = next((x for x in content.splitlines() if x.startswith("**Финальный статус:**")), "")
-        status_parts = status_line.split(chr(96))
-        final_parts = final_line.split(chr(96))
-        status = status_parts[1].strip().lower() if len(status_parts) > 2 else ""
-        final_status = final_parts[1].strip().lower() if len(final_parts) > 2 else ""
-        checklist = re.findall(r"^\s*-\s*\[([ xX])\]", content, re.MULTILINE)
-        if status != "approved" or final_status != "approved":
-            continue
-        if not checklist or any(mark.lower() != "x" for mark in checklist):
-            continue
-        title = re.search(r"^#\s+(.+)$", content, re.MULTILINE)
+        title = re.search(r"^#\\s+(.+)$", content, re.MULTILINE)
         article = section(content, "Статья")
         if title and article:
             eligible.append({"id": path.stem, "title": title.group(1).strip(),
