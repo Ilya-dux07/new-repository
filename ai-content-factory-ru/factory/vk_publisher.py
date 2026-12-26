@@ -191,20 +191,21 @@ def publish() -> int:
         post_id = result.get("post_id")
         if not post_id:
             raise VKError("wall.post returned no post_id")
-        verify = api("wall.getById", {"posts": f"-{group_id}_{post_id}"}, group_token)
-        if not isinstance(verify, list) or not verify or int(verify[0].get("id", 0)) != int(post_id):
-            raise VKError(f"Post {post_id} was created but VK read-back verification failed; inspect wall before retrying")
+        # wall.post success with a post_id is the write acknowledgement.
+        # wall.getById is unavailable with this community token (VK API error 27).
+        # Persist the acknowledgement immediately so retries cannot create duplicates.
         published[item_id] = {
             "post_id": int(post_id),
             "url": f"https://vk.ru/wall{-group_id}_{post_id}",
             "published_at_unix": int(time.time()),
             "scheduled_at": item["scheduled_at"],
             "attachment": params.get("attachments"),
+            "verification": "wall.post_acknowledged",
         }
         STATE.parent.mkdir(parents=True, exist_ok=True)
         STATE.write_text(json.dumps(state, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         count += 1
-        print(f"PUBLISHED_VERIFIED: {item_id} {published[item_id]['url']}")
+        print(f"PUBLISHED_API_ACCEPTED: {item_id} {published[item_id]['url']}")
     print(f"SUMMARY: {count} newly published; {len(published)} total recorded.")
     return 0
 
