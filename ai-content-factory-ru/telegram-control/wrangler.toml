@@ -5,3 +5,6 @@ compatibility_date = "2026-12-26"
 [vars]
 GITHUB_OWNER = "Ilya-dux07"
 GITHUB_REPO = "new-repository"
+
+[ai]
+binding = "AI"
