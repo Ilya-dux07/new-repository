@@ -38,16 +38,11 @@ jobs:
           MAX_PAID_SPEND_RUB: "0"
           PROVIDER_MODE: "mock"
         run: python -m factory.run
-      - name: Build Dzen RSS and site preview (not deployed)
+      - name: Build Dzen RSS and static article pages
         working-directory: ai-content-factory-ru
+        env:
+          DZEN_PUBLIC_BASE_URL: https://ilya-dux07.github.io/new-repository/dzen
         run: python -m factory.dzen_feed
-      - name: Upload Dzen preview artifact only
-        uses: actions/upload-artifact@v4
-        with:
-          name: dzen-staging-preview
-          path: ai-content-factory-ru/build/dzen
-          if-no-files-found: error
-          retention-days: 7
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
