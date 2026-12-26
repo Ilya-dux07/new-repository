@@ -16,6 +16,9 @@ jobs:
     timeout-minutes: 3
     steps:
       - uses: actions/checkout@v4
+      - name: Validate probe syntax
+        working-directory: ai-content-factory-ru
+        run: python -m py_compile factory/vk_id_oauth_probe.py
       - name: Exchange VK ID code and test photo-upload authorization
         working-directory: ai-content-factory-ru
         env:
