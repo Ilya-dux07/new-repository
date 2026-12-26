@@ -1,6 +1,7 @@
 import json
 import tempfile
 import unittest
+import xml.etree.ElementTree as ET
 from pathlib import Path
 from factory.niches import rank_niches
 from factory.generator import make_brief, build_batch
@@ -144,6 +145,35 @@ class MVPTests(unittest.TestCase):
             self.assertIn(required.lower(), content.lower())
         self.assertIn("[ ]", content)
         self.assertIn("владельцем", content.lower())
+
+    def test_focused_brand_covers_are_valid_original_svg(self):
+        asset_dir = ROOT / "docs" / "channel-launch" / "assets"
+        names = [
+            "cover-notifications.svg", "cover-phone-storage.svg",
+            "cover-battery-drain.svg", "cover-phishing-link.svg",
+            "cover-app-permissions.svg"
+        ]
+        for name in names:
+            path = asset_dir / name
+            self.assertTrue(path.exists(), f"Missing focused brand cover: {name}")
+            root = ET.parse(path).getroot()
+            self.assertEqual(root.tag, "{http://www.w3.org/2000/svg}svg")
+            self.assertEqual(root.attrib.get("viewBox"), "0 0 1200 675")
+            self.assertTrue(root.find("{http://www.w3.org/2000/svg}title") is not None)
+
+    def test_focused_launch_pack_and_strategy_are_linked(self):
+        launch = (ROOT / "docs" / "channel-launch" / "focused-launch-pack.md").read_text(encoding="utf-8")
+        for required in ["Dzen profile description", "VK community description", "First release sequence",
+                         "cover-notifications.svg", "cover-phone-storage.svg", "owner approves"]:
+            self.assertIn(required.lower(), launch.lower())
+        for path in [
+            ROOT / "docs" / "strategy" / "market-research-and-niche-decision-2026-12.md",
+            ROOT / "docs" / "strategy" / "production-and-growth-system.md",
+            ROOT / "docs" / "strategy" / "monetization-and-publishing-architecture-2026-12.md",
+            ROOT / "docs" / "brand" / "visual-system.md",
+        ]:
+            self.assertTrue(path.exists(), f"Missing strategic artifact: {path}")
+            self.assertGreater(path.stat().st_size, 1000)
 
 if __name__ == "__main__":
     unittest.main()
