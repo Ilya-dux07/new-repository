@@ -1,3 +1,12 @@
 {
-  "published": {}
+  "published": {
+    "ai-agent-quality-gate-2026-12-26-test": {
+      "post_id": null,
+      "url": null,
+      "submission_status": "wall.post accepted but read-back verification failed; do not retry automatically",
+      "published_at_unix": 1798280868,
+      "scheduled_at": "2026-12-26T13:26:00+03:00",
+      "attachment": null
+    }
+  }
 }
