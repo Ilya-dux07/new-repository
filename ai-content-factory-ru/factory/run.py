@@ -8,7 +8,7 @@ from .router import ProviderRouter
 from .config import CONFIG
 
 ROOT = Path(__file__).resolve().parents[1]
-OUTPUT = ROOT / "docs" / "data" / "latest.json"
+OUTPUT = ROOT.parent / "docs" / "data" / "latest.json"
 
 def run():
     ranked = rank_niches()
