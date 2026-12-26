@@ -1,0 +1,168 @@
+"""Fail-closed VK wall publisher with native image attachments.
+
+Required environment:
+  VK_GROUP_TOKEN, VK_USER_TOKEN, VK_GROUP_ID
+Input: publish/vk-queue.json (only owner-approved items)
+State: publish/vk-published-state.json
+"""
+from __future__ import annotations
+
+import json
+import os
+import sys
+import time
+import urllib.parse
+import urllib.request
+import uuid
+from pathlib import Path
+
+API = "https://api.vk.com/method/"
+API_VERSION = "5.199"
+ROOT = Path(__file__).resolve().parents[1]
+QUEUE = ROOT / "publish" / "vk-queue.json"
+STATE = ROOT / "publish" / "vk-published-state.json"
+
+
+class VKError(RuntimeError):
+    pass
+
+
+def api(method: str, params: dict, token: str) -> dict:
+    body = dict(params, access_token=token, v=API_VERSION)
+    request = urllib.request.Request(
+        API + method,
+        data=urllib.parse.urlencode(body).encode(),
+        headers={"Content-Type": "application/x-www-form-urlencoded"},
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=30) as response:
+            payload = json.loads(response.read().decode("utf-8"))
+    except Exception as exc:
+        raise VKError(f"{method}: network/HTTP failure ({type(exc).__name__})") from exc
+    if "error" in payload:
+        error = payload["error"]
+        raise VKError(f"{method}: VK API {error.get('error_code')}: {error.get('error_msg', 'unknown error')}")
+    if "response" not in payload:
+        raise VKError(f"{method}: malformed VK response")
+    return payload["response"]
+
+
+def upload_cover(path: Path, group_id: int, user_token: str) -> str:
+    if not path.is_file():
+        raise VKError(f"Cover file does not exist: {path}")
+    if path.suffix.lower() not in {".jpg", ".jpeg", ".png"}:
+        raise VKError("VK cover must be JPG or PNG; SVG is not uploaded as a wall photo")
+    server = api("photos.getWallUploadServer", {"group_id": group_id}, user_token)
+    upload_url = server.get("upload_url")
+    if not upload_url:
+        raise VKError("VK did not return photo upload URL")
+    boundary = "----acf-" + uuid.uuid4().hex
+    data = path.read_bytes()
+    filename = path.name.replace('"', "")
+    mime = "image/png" if path.suffix.lower() == ".png" else "image/jpeg"
+    body = (
+        f"--{boundary}\r\nContent-Disposition: form-data; name=\"photo\"; filename=\"{filename}\"\r\n"
+        f"Content-Type: {mime}\r\n\r\n"
+    ).encode() + data + f"\r\n--{boundary}--\r\n".encode()
+    request = urllib.request.Request(
+        upload_url, data=body,
+        headers={"Content-Type": f"multipart/form-data; boundary={boundary}"},
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=60) as response:
+            uploaded = json.loads(response.read().decode("utf-8"))
+    except Exception as exc:
+        raise VKError(f"Photo upload failed ({type(exc).__name__})") from exc
+    if uploaded.get("error"):
+        raise VKError("VK photo upload endpoint returned an error")
+    saved = api("photos.saveWallPhoto", {
+        "group_id": group_id,
+        "photo": uploaded.get("photo", ""),
+        "server": uploaded.get("server", ""),
+        "hash": uploaded.get("hash", ""),
+    }, user_token)
+    if not isinstance(saved, list) or not saved or not saved[0].get("id") or not saved[0].get("owner_id"):
+        raise VKError("VK did not return a saved photo identifier")
+    photo = saved[0]
+    return f"photo{photo['owner_id']}_{photo['id']}"
+
+
+def load_json(path: Path, default):
+    if not path.exists():
+        return default
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def publish() -> int:
+    group_token = os.environ.get("VK_GROUP_TOKEN", "")
+    user_token = os.environ.get("VK_USER_TOKEN", "")
+    group_id_raw = os.environ.get("VK_GROUP_ID", "")
+    if not group_token or not user_token:
+        print("BLOCKED: VK_GROUP_TOKEN and VK_USER_TOKEN are both required; no API call made.")
+        return 2
+    if not group_id_raw.isdigit() or int(group_id_raw) <= 0:
+        print("BLOCKED: VK_GROUP_ID must be a positive numeric community ID.")
+        return 2
+    group_id = int(group_id_raw)
+    queue = load_json(QUEUE, {"items": []})
+    state = load_json(STATE, {"published": {}})
+    items = queue.get("items", [])
+    if not isinstance(items, list):
+        raise VKError("vk-queue.json: items must be a list")
+    if not items:
+        print("NO_APPROVED_ITEMS: queue is empty; nothing published.")
+        return 0
+    published = state.setdefault("published", {})
+    count = 0
+    for item in items:
+        item_id = str(item.get("id", "")).strip()
+        if not item_id:
+            raise VKError("Queue item has no stable id")
+        if item_id in published:
+            print(f"SKIP_DUPLICATE: {item_id}")
+            continue
+        if item.get("status") != "approved" or item.get("approved_by_owner") is not True:
+            print(f"BLOCKED_UNAPPROVED: {item_id}; no publication.")
+            continue
+        text = str(item.get("text", "")).strip()
+        cover = str(item.get("cover", "")).strip()
+        if not text or not cover:
+            print(f"BLOCKED_INCOMPLETE: {item_id}; text and cover are required.")
+            continue
+        cover_path = (ROOT / cover).resolve()
+        if ROOT.resolve() not in cover_path.parents:
+            raise VKError("Cover path must stay inside the project directory")
+        attachment = upload_cover(cover_path, group_id, user_token)
+        result = api("wall.post", {
+            "owner_id": -group_id,
+            "from_group": 1,
+            "message": text,
+            "attachments": attachment,
+        }, group_token)
+        post_id = result.get("post_id")
+        if not post_id:
+            raise VKError("wall.post returned no post_id")
+        # Verify the returned post is retrievable before recording deduplication state.
+        verify = api("wall.getById", {"posts": f"-{group_id}_{post_id}"}, group_token)
+        if not isinstance(verify, list) or not verify or int(verify[0].get("id", 0)) != int(post_id):
+            raise VKError(f"Post {post_id} was created but VK read-back verification failed; inspect wall before retrying")
+        published[item_id] = {
+            "post_id": int(post_id),
+            "url": f"https://vk.ru/wall{-group_id}_{post_id}",
+            "published_at_unix": int(time.time()),
+            "attachment": attachment,
+        }
+        STATE.parent.mkdir(parents=True, exist_ok=True)
+        STATE.write_text(json.dumps(state, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        count += 1
+        print(f"PUBLISHED_VERIFIED: {item_id} {published[item_id]['url']}")
+    print(f"SUMMARY: {count} newly published; {len(published)} total recorded.")
+    return 0
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(publish())
+    except VKError as exc:
+        print(f"BLOCKED: {exc}")
+        sys.exit(1)
