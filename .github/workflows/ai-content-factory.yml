@@ -1,6 +1,9 @@
 name: AI Content Factory RU — daily batch
 
 on:
+  push:
+    paths:
+      - ".github/workflows/ai-content-factory.yml"
   workflow_dispatch:
   schedule:
     - cron: "17 6 * * *"
