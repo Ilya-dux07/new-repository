@@ -1,0 +1,74 @@
+name: VK — connection check (no publishing)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: vk-connection-check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Check VK credentials without publishing
+        env:
+          VK_GROUP_TOKEN: ${{ secrets.VK_GROUP_TOKEN }}
+          VK_GROUP_ID: ${{ vars.VK_GROUP_ID }}
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          import sys
+          import urllib.parse
+          import urllib.request
+
+          token = os.environ.get("VK_GROUP_TOKEN", "")
+          group_id = os.environ.get("VK_GROUP_ID", "")
+
+          if not token:
+              print("ERROR: GitHub Secret VK_GROUP_TOKEN is missing.")
+              sys.exit(1)
+          if not group_id or not group_id.isdigit():
+              print("ERROR: GitHub Variable VK_GROUP_ID is missing or is not numeric.")
+              sys.exit(1)
+
+          payload = urllib.parse.urlencode({
+              "group_id": group_id,
+              "access_token": token,
+              "v": "5.199",
+          }).encode()
+
+          request = urllib.request.Request(
+              "https://api.vk.com/method/groups.getById",
+              data=payload,
+              headers={"Content-Type": "application/x-www-form-urlencoded"},
+          )
+
+          try:
+              with urllib.request.urlopen(request, timeout=20) as response:
+                  data = json.loads(response.read().decode("utf-8"))
+          except Exception as exc:
+              print(f"ERROR: VK API request failed: {type(exc).__name__}")
+              sys.exit(1)
+
+          if "error" in data:
+              error = data["error"]
+              print(f"ERROR: VK API {error.get('error_code')}: {error.get('error_msg', 'Unknown error')}")
+              sys.exit(1)
+
+          groups = data.get("response", [])
+          if not groups:
+              print("ERROR: VK returned no community for this ID.")
+              sys.exit(1)
+
+          group = groups[0]
+          print("SUCCESS: VK API connection works.")
+          print(f"Community ID: {group.get('id')}")
+          print(f"Community name: {group.get('name', '(name unavailable)')}")
+          print("No posts were created or published.")
+          PY
