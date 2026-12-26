@@ -7,7 +7,7 @@ FORMATS = ("short_video", "social_post", "article")
 ROOT = Path(__file__).resolve().parents[1]
 QUEUE_PATH = ROOT / "data" / "experiment_queue.json"
 
-def make_brief(niche, topic, fmt, cluster_id=None, cluster_name=None):
+def make_brief(niche, topic, fmt, cluster_id=None, cluster_name=None, research_status="needs_sources"):
     item_id = hashlib.sha256(f"{niche}|{topic}|{fmt}".encode()).hexdigest()[:12]
     if fmt == "short_video":
         body = (
@@ -68,6 +68,7 @@ def make_brief(niche, topic, fmt, cluster_id=None, cluster_name=None):
             "saves": None, "shares": None, "comments": None,
             "new_followers": None, "production_minutes": None
         },
+        "research_status": research_status,
         "editorial_status": "needs_fact_check_and_human_approval"
     }
 
@@ -82,12 +83,15 @@ def build_batch(niche, queue_path=QUEUE_PATH):
     drafts = []
     if clusters:
         for cluster in clusters:
-            for topic in cluster.get("topics", []):
+            topic_statuses = cluster.get("topic_status", [])
+            for topic_index, topic in enumerate(cluster.get("topics", [])):
                 fmt = FORMATS[len(drafts) % len(FORMATS)]
+                research_status = topic_statuses[topic_index] if topic_index < len(topic_statuses) else "needs_sources"
                 drafts.append(make_brief(
                     niche, topic, fmt,
                     cluster_id=cluster.get("id"),
-                    cluster_name=cluster.get("name")
+                    cluster_name=cluster.get("name"),
+                    research_status=research_status
                 ))
         return drafts
 
