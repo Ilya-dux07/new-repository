@@ -228,6 +228,27 @@ class MVPTests(unittest.TestCase):
             root = ET.parse(output / "rss.xml").getroot()
             self.assertEqual(root.find("channel").findall("item"), [])
 
+    def test_dzen_rss_items_include_generated_png_covers(self):
+        from factory.dzen_feed import build
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp) / "dzen"
+            result = build(output, articles=[{
+                "id": "sample-article",
+                "title": "Проверка обложки",
+                "article_html": "<p>Проверенный текст.</p>",
+            }])
+            self.assertEqual(result["approved_article_count"], 1)
+            self.assertEqual(result["covers_generated"], 1)
+            root = ET.parse(output / "rss.xml").getroot()
+            item = root.find("channel").find("item")
+            enclosure = item.find("enclosure")
+            self.assertIsNotNone(enclosure)
+            self.assertEqual(enclosure.attrib["type"], "image/png")
+            self.assertGreater(int(enclosure.attrib["length"]), 1000)
+            self.assertTrue((output / "assets" / "sample-article.png").exists())
+            page = (output / "sample-article" / "index.html").read_text(encoding="utf-8")
+            self.assertIn("assets/sample-article.png", page)
+
 
 
 if __name__ == "__main__":
