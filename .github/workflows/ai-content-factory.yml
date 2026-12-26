@@ -8,6 +8,7 @@ on:
       - "ai-content-factory-ru/data/**"
       - "ai-content-factory-ru/tests/**"
       - "docs/index.html"
+      - "docs/drafts/**"
   workflow_dispatch:
   schedule:
     - cron: "17 6 * * *"
