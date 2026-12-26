@@ -1,0 +1,102 @@
+name: ТЕХНОБЫТ — однократная публикация первого текстового поста VK
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "ai-content-factory-ru/publish/first-vk-post.json"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: technobyt-first-vk-post
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Получить код
+        uses: actions/checkout@v4
+
+      - name: Проверить согласование и опубликовать текст
+        working-directory: ai-content-factory-ru
+        env:
+          VK_GROUP_TOKEN: ${{ secrets.VK_GROUP_TOKEN }}
+          VK_GROUP_ID: ${{ vars.VK_GROUP_ID }}
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          import sys
+          import urllib.parse
+          import urllib.request
+          from pathlib import Path
+
+          post = json.loads(Path("publish/first-vk-post.json").read_text(encoding="utf-8"))
+          if post.get("approved_by_owner") is not True:
+              raise SystemExit("BLOCKED: owner approval flag is missing.")
+          if post.get("publish_text_only") is not True:
+              raise SystemExit("BLOCKED: this workflow is text-only.")
+          if post.get("attachments") not in ([], None):
+              raise SystemExit("BLOCKED: attachments are not allowed in this run.")
+
+          token = os.environ.get("VK_GROUP_TOKEN", "")
+          group_id = os.environ.get("VK_GROUP_ID", "")
+          if not token or not group_id.isdigit():
+              raise SystemExit("BLOCKED: VK_GROUP_TOKEN or VK_GROUP_ID is missing.")
+
+          title = post["title"].strip()
+          body = post["text"].strip()
+          if not title or not body or len(title) > 200:
+              raise SystemExit("BLOCKED: title or text is invalid.")
+          message = title + "\n\n" + body
+
+          data = urllib.parse.urlencode({
+              "owner_id": "-" + group_id,
+              "from_group": "1",
+              "message": message,
+              "access_token": token,
+              "v": "5.199",
+          }).encode("utf-8")
+          request = urllib.request.Request(
+              "https://api.vk.com/method/wall.post",
+              data=data,
+              headers={"Content-Type": "application/x-www-form-urlencoded"},
+          )
+          try:
+              with urllib.request.urlopen(request, timeout=30) as response:
+                  result = json.loads(response.read().decode("utf-8"))
+          except Exception as exc:
+              raise SystemExit(f"VK request failed: {type(exc).__name__}") from None
+
+          if "error" in result:
+              error = result["error"]
+              raise SystemExit(
+                  f"VK API error {error.get('error_code')}: "
+                  f"{error.get('error_msg', 'Unknown error')}"
+              )
+
+          post_id = result.get("response", {}).get("post_id")
+          if not post_id:
+              raise SystemExit("VK returned no post_id; publication cannot be confirmed.")
+
+          url = f"https://vk.ru/wall-{group_id}_{post_id}"
+          Path("publish-result.txt").write_text(
+              f"post_id={post_id}\nurl={url}\n",
+              encoding="utf-8",
+          )
+          print("PUBLISHED")
+          print(f"POST_ID={post_id}")
+          print(f"POST_URL={url}")
+          PY
+
+      - name: Сохранить ссылку на публикацию
+        uses: actions/upload-artifact@v4
+        with:
+          name: technobyt-first-vk-post-result
+          path: ai-content-factory-ru/publish-result.txt
+          if-no-files-found: error
+          retention-days: 30
