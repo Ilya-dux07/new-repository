@@ -91,6 +91,12 @@ class MVPTests(unittest.TestCase):
             claim_rows = [line for line in content.splitlines()
                           if line.startswith("|") and not line.startswith("|---")]
             self.assertGreaterEqual(len(claim_rows), 4, f"Insufficient claim register: {name}")
+            self.assertTrue(any("Подтверждено" in row for row in claim_rows),
+                            f"No explicitly supported claim in: {name}")
+            self.assertTrue(any("Отклонено" in row or "Не подтверждено" in row
+                                for row in claim_rows),
+                            f"No rejected/unverified claim boundary in: {name}")
+            self.assertIn("Рынок: РФ", content, f"Missing RF market scope: {name}")
             self.assertNotIn("требуется проверка / зависит от модели и контекста", content.lower())
         index = (pack_dir / "README.md").read_text(encoding="utf-8")
         self.assertEqual(index.count(".md)"), 12)
