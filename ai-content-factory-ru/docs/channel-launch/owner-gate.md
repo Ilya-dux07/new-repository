@@ -33,7 +33,7 @@ The name remains a recommendation until owner confirmation.
 - Monetization and publishing architecture: strategy/monetization-and-publishing-architecture-2026-12.md
 - 30-day focused pilot calendar: ../content-calendar-30d.md
 - Existing first- and second-week content packs remain drafts; old broad topics are not automatically part of the new launch queue.
-- Original SVG diagrams and editorial quality gate are available in the repository.
+- Original SVG diagrams, five custom 16:9 covers and visual identity rules are available in the repository.
 
 ## Only remaining owner action before channel-specific setup
 
