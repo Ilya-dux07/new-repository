@@ -30,7 +30,7 @@ Status: proposed schedule; all entries are drafts until owner approval. No autom
 
 ## Week 2 — deepen the strongest practical questions
 
-Production drafts: [week-2-production-pack.md](channel-launch/week-2-production-pack.md) — 3 Dzen articles, 2 VK community posts, 2 horizontal video scripts and 3 vertical clips. Original visual assets: [notifications](channel-launch/assets/notifications-flow.svg), [storage](channel-launch/assets/cache-vs-storage.svg), [phishing](channel-launch/assets/phishing-checklist.svg). Status: ready_for_editor_review; publication not approved.
+Production drafts: [week-2-production-pack.md](channel-launch/week-2-production-pack.md) — 3 Dzen articles, 2 VK community posts, 2 horizontal video scripts and 3 vertical clips. Original visual assets: [notifications](channel-launch/assets/notifications-flow.svg), [storage](channel-launch/assets/cache-vs-storage.svg), [phishing](channel-launch/assets/phishing-checklist.svg). Status: ready_for_editor_review; publication not approved. All three visual assets are original SVG files with no third-party media.
 
 | Date | Dzen | VK |
 |---|---|---|
