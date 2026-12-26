@@ -61,6 +61,37 @@ function dueState(item, now) {
   return date <= now ? "к публикации" : "запланирован";
 }
 
+async function interpretPrompt(env, userText) {
+  const result = await env.AI.run("@cf/qwen/qwen3.8-27b", {
+    messages: [
+      {
+        role: "system",
+        content: [
+          "Ты — ограниченный диспетчер Telegram-пульта проекта ТЕХНОБЫТ. Отвечай по-русски.",
+          "Верни только JSON без Markdown: {\"intent\":\"status|queue|publish|answer\",\"reply\":\"короткий ответ\"}.",
+          "status = запрос состояния; queue = запрос расписания; publish = ясная прямая команда немедленно запустить публикацию; answer = всё остальное.",
+          "Не выбирай publish, если пользователь спрашивает как/можно ли/стоит ли публиковать, обсуждает гипотетический сценарий или запрещает публикацию.",
+          "Даже при publish система запустит только существующий GitHub workflow: он сам пропустит будущие посты и заблокирует всё, что не approved, owner-approved и quality-gate-passed.",
+          "Ты не можешь менять очередь, одобрять контент, менять расписание, обходить проверки или утверждать, что публикация уже состоялась.",
+          "Не проси и не принимай пароли, токены, ключи, коды подтверждения или персональные данные.",
+          "Для answer дай краткий ответ или подготовь черновик текста прямо в ответе; не утверждай, что сохранил его или опубликовал.",
+        ].join(" "),
+      },
+      { role: "user", content: userText.slice(0, 3000) },
+    ],
+    max_tokens: 384,
+    temperature: 0.1,
+  });
+  const raw = result?.response ?? result?.choices?.[0]?.message?.content ?? "";
+  const first = raw.indexOf("{");
+  const last = raw.lastIndexOf("}");
+  if (first < 0 || last <= first) throw new Error("AI response is not structured JSON");
+  const parsed = JSON.parse(raw.slice(first, last + 1));
+  if (!["status", "queue", "publish", "answer"].includes(parsed.intent)) {
+    throw new Error("AI intent is not allowed");
+  }
+  return { intent: parsed.intent, reply: String(parsed.reply || "").slice(0, 3500) };
+}
 async function handleCommand(env, message) {
   const chatId = message.chat.id;
   const raw = (message.text || "").trim();
@@ -77,7 +108,7 @@ async function handleCommand(env, message) {
         "/publish — запустить проверку и публикацию уже одобренных и наступивших постов",
         "/help — эта справка",
         "",
-        "Свободные AI-промпты пока не обрабатываются: для этого нужен отдельный AI API, который не входит в бюджет 0 ₽.",
+        "Можно писать обычным языком: бот понимает запросы через бесплатную дневную квоту Cloudflare Workers AI. Команды /status, /queue, /publish тоже доступны.",
       ].join("\n"),
     });
     return;
@@ -133,9 +164,38 @@ async function handleCommand(env, message) {
     return;
   }
 
+  if (!raw.startsWith("/")) {
+    const interpreted = await interpretPrompt(env, raw);
+    if (interpreted.intent === "status") {
+      await handleCommand(env, { ...message, text: "/status" });
+      return;
+    }
+    if (interpreted.intent === "queue") {
+      await handleCommand(env, { ...message, text: "/queue" });
+      return;
+    }
+    if (interpreted.intent === "publish") {
+      await github(env, `actions/workflows/${WORKFLOW}/dispatches`, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ ref: "main" }),
+      });
+      await telegram(env, "sendMessage", {
+        chat_id: chatId,
+        text: "Запустил GitHub Actions по твоей команде. Будут рассмотрены только наступившие по расписанию записи с одобрением владельца и пройденным quality gate. Будущие посты не выйдут.",
+      });
+      return;
+    }
+    await telegram(env, "sendMessage", {
+      chat_id: chatId,
+      text: interpreted.reply || "Понял запрос, но не смог сформировать ответ. Попробуй уточнить.",
+    });
+    return;
+  }
+
   await telegram(env, "sendMessage", {
     chat_id: chatId,
-    text: "Пока поддерживаются команды /status, /queue и /publish. Свободные промпты требуют отдельной AI-модели/API; платный API не подключаю.",
+    text: "Неизвестная команда. Напиши /help.",
   });
 }
 
