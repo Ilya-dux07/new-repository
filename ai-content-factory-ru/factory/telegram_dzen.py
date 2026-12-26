@@ -79,9 +79,9 @@ def _api(method: str, token: str, fields: dict, photo: Path | None = None) -> di
             ])
         chunks.extend([
             f"--{boundary}\r\n".encode(),
-            f'Content-Disposition: form-data; name="photo"; filename="{photo.name}"\r\n'.encode(),
+            f'Content-Disposition: form-data; name="photo"; filename="{photo.stem}.png"\r\n'.encode(),
             b"Content-Type: image/jpeg\r\n\r\n",
-            photo.read_bytes(),
+            __import__("cairosvg").svg2png(bytestring=photo.read_bytes(), output_width=1200, output_height=675),
             b"\r\n",
             f"--{boundary}--\r\n".encode(),
         ])
@@ -118,9 +118,9 @@ def publish_one() -> int:
 
     # The Dzen sync bot converts image+text Telegram posts into Dzen articles.
     cover_map = {
-        "a02-notification-hygiene": ROOT / "docs" / "channel-launch" / "assets" / "cover-notifications.png",
-        "a04-phone-storage": ROOT / "docs" / "channel-launch" / "assets" / "cover-phone-storage.png",
-        "a03-fake-login-pages": ROOT / "docs" / "channel-launch" / "assets" / "cover-phishing-link.png",
+        "a02-notification-hygiene": ROOT / "docs" / "channel-launch" / "assets" / "cover-notifications.svg",
+        "a04-phone-storage": ROOT / "docs" / "channel-launch" / "assets" / "cover-phone-storage.svg",
+        "a03-fake-login-pages": ROOT / "docs" / "channel-launch" / "assets" / "cover-phishing-link.svg",
     }
     cover = cover_map.get(candidate["id"])
     if cover and cover.exists():
