@@ -98,6 +98,11 @@ class MVPTests(unittest.TestCase):
                             f"No rejected/unverified claim boundary in: {name}")
             self.assertIn("Рынок: РФ", content, f"Missing RF market scope: {name}")
             self.assertNotIn("требуется проверка / зависит от модели и контекста", content.lower())
+            if name == "b02-unplug-appliances.md":
+                self.assertIn("87.mchs.gov.ru", content)
+                self.assertIn("42.mchs.gov.ru", content)
+                self.assertIn("отдельную розетку", content.lower())
+                self.assertIn("не существует универсального списка", content.lower())
         index = (pack_dir / "README.md").read_text(encoding="utf-8")
         self.assertEqual(index.count(".md)"), 12)
 
