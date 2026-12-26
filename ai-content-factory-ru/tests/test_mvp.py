@@ -109,6 +109,23 @@ class MVPTests(unittest.TestCase):
         index = (pack_dir / "README.md").read_text(encoding="utf-8")
         self.assertEqual(index.count(".md)"), 12)
 
+    def test_week_two_channel_pack_is_complete_and_unpublished(self):
+        path = ROOT / "docs" / "channel-launch" / "week-2-production-pack.md"
+        self.assertTrue(path.exists(), "Missing week 2 production pack")
+        content = path.read_text(encoding="utf-8")
+        for required in [
+            "Dzen article 1", "Dzen article 2", "Dzen article 3",
+            "VK community posts", "VK horizontal video script 1",
+            "VK horizontal video script 2", "VK vertical clips",
+            "claim register", "Bank of Russia", "Google Android Help",
+            "ready_for_editor_review", "owner approval"
+        ]:
+            self.assertIn(required.lower(), content.lower())
+        self.assertIn("https://", content)
+        self.assertIn("Бюджет: 0 RUB", content)
+        self.assertIn("no auto-publishing", content.lower())
+        self.assertNotIn("status: published", content.lower())
+
     def test_editorial_quality_gate_has_fact_check_and_human_release(self):
         path = ROOT / "docs" / "operations" / "editorial-quality-gate.md"
         content = path.read_text(encoding="utf-8")
