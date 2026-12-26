@@ -46,6 +46,7 @@ class MVPTests(unittest.TestCase):
         self.assertEqual({d["cluster_id"] for d in drafts}, {"A", "B", "C"})
         self.assertTrue(all(d["human_approval_required"] for d in drafts))
         self.assertTrue(all(d["metrics"]["impressions"] is None for d in drafts))
+        self.assertTrue(all(d["research_status"] == "needs_sources" for d in drafts))
 
     def test_provider_neutral_prompt_pack_is_complete(self):
         names = [
@@ -210,6 +211,8 @@ class MVPTests(unittest.TestCase):
         self.assertIn("Android", queue["clusters"][0]["name"])
         self.assertIn("safety", queue["clusters"][1]["name"].lower())
         self.assertIn("electronics", queue["clusters"][2]["name"].lower())
+        self.assertEqual(len(queue["clusters"][0]["topic_status"]), 4)
+        self.assertIn("needs_sources", queue["clusters"][1]["topic_status"])
         self.assertFalse(queue["rules"]["auto_publish"])
 
 if __name__ == "__main__":
