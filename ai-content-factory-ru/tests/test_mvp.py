@@ -67,6 +67,29 @@ class MVPTests(unittest.TestCase):
         repurpose = (ROOT / "docs" / "prompts" / "60-repurpose-approved-content-prompt.md").read_text(encoding="utf-8")
         self.assertIn("00-editorial-system-prompt.md", repurpose)
 
+    def test_all_twelve_editorial_packs_have_three_formats_and_source_notes(self):
+        pack_dir = ROOT / "docs" / "editorial-packs"
+        names = [
+            "a01-location-permissions.md", "a02-notification-hygiene.md",
+            "a03-fake-login-pages.md", "a04-phone-storage.md",
+            "b01-window-seals.md", "b02-unplug-appliances.md",
+            "b03-washing-modes.md", "b04-household-dust.md",
+            "c01-compare-smartphones.md", "c02-power-bank.md",
+            "c03-free-trial.md", "c04-online-seller.md",
+        ]
+        for name in names:
+            path = pack_dir / name
+            self.assertTrue(path.exists(), f"Missing editorial pack: {name}")
+            content = path.read_text(encoding="utf-8")
+            for required in ["Исследовательский бриф", "Источники", "Реестр утверждений",
+                             "Статья", "Короткий пост", "Сценарий видео", "Quality gate",
+                             "не означает одобрение"]:
+                self.assertIn(required.lower(), content.lower())
+            self.assertIn("https://", content)
+            self.assertNotIn("published", content.split("Финальный статус:")[0].lower())
+        index = (pack_dir / "README.md").read_text(encoding="utf-8")
+        self.assertEqual(index.count(".md)"), 12)
+
     def test_editorial_quality_gate_has_fact_check_and_human_release(self):
         path = ROOT / "docs" / "operations" / "editorial-quality-gate.md"
         content = path.read_text(encoding="utf-8")
