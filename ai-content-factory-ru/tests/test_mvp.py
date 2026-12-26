@@ -216,6 +216,39 @@ class MVPTests(unittest.TestCase):
         self.assertFalse(queue["rules"]["auto_publish"])
 
 
+    def test_automated_quality_gate_passes_complete_editorial_fixture(self):
+        from factory.quality_gate import evaluate_pack
+        fixture = """# Тестовая статья
+- Статус: `ready_for_editor_review`
+**Финальный статус:** `ready_for_editor_review`
+
+## Источники
+- https://support.google.com/android/answer/6179507
+- https://developer.android.com/
+
+## Реестр утверждений
+| Утверждение | Статус | Доказательство |
+|---|---|---|
+| Android поддерживает управление разрешениями приложений | Подтверждено | Официальная справка |
+| Разрешения можно менять в настройках системы | Подтверждено | Официальная документация |
+| Все меню одинаковы на всех устройствах | Отклонено | Зависит от производителя |
+
+## Статья
+""" + ("Это тестовый абзац с полезным объяснением и ограничениями. " * 8) + """
+
+## Quality gate
+- [x] Проверены факты.
+- [x] Проверены ограничения.
+- [x] Проверены права на материалы.
+- [x] Не означает одобрение до проверки gate.
+"""
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "fixture.md"
+            path.write_text(fixture, encoding="utf-8")
+            result = evaluate_pack(path)
+        self.assertTrue(result["eligible"], result["reasons"])
+        self.assertEqual(result["status"], "approved")
+
     def test_automated_quality_gate_fails_closed_on_incomplete_editorial_packs(self):
         from factory.quality_gate import evaluate_all
         result = evaluate_all()
