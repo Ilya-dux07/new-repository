@@ -1,0 +1,75 @@
+{
+  "project": "AI Content Factory RU",
+  "experiment": "14-day zero-budget niche validation",
+  "created_at": "2026-12-26",
+  "status": "ready_for_human_review",
+  "rules": {
+    "budget_rub": 0,
+    "auto_publish": false,
+    "human_approval_required": true,
+    "posts_per_cluster": 4,
+    "success_metrics": [
+      "engagement_per_1000_impressions",
+      "follows_per_1000_impressions",
+      "read_or_watch_depth",
+      "production_minutes"
+    ]
+  },
+  "clusters": [
+    {
+      "id": "A",
+      "name": "Everyday digital how-tos",
+      "hypothesis": "Searchable, useful explainers can attract repeat readership.",
+      "topics": [
+        "Как проверить, какие приложения имеют доступ к геолокации",
+        "Как навести порядок в уведомлениях, чтобы не пропускать важное",
+        "Как распознать поддельную страницу входа: 7 проверок до ввода пароля",
+        "Как быстро освободить место на смартфоне без сомнительных «чистильщиков»"
+      ]
+    },
+    {
+      "id": "B",
+      "name": "Home and household explainers",
+      "hypothesis": "Evergreen household checklists are easy to produce and adapt to multiple formats.",
+      "topics": [
+        "Чек-лист сезонной проверки окон и уплотнителей",
+        "Какие бытовые приборы действительно стоит отключать из розетки",
+        "Как сравнить режимы стирки: температура, время и расход энергии",
+        "Пять мест дома, где регулярно скапливается пыль, и как упростить уборку"
+      ]
+    },
+    {
+      "id": "C",
+      "name": "Practical consumer literacy",
+      "hypothesis": "Neutral comparison guides can earn saves and shares without affiliate spend.",
+      "topics": [
+        "Как сравнить две модели смартфонов по характеристикам, а не рекламным обещаниям",
+        "На какие параметры смотреть при выборе пауэрбанка",
+        "Как читать условия бесплатного пробного периода до оформления подписки",
+        "Чек-лист проверки продавца и товара перед онлайн-покупкой"
+      ]
+    }
+  ],
+  "metrics_template": {
+    "item_id": "",
+    "platform": "",
+    "published_at": "",
+    "impressions": null,
+    "opens_or_views": null,
+    "average_read_or_watch_seconds": null,
+    "saves": null,
+    "shares": null,
+    "comments": null,
+    "new_followers": null,
+    "production_minutes": null,
+    "corrections_required": null,
+    "notes": ""
+  },
+  "editorial_checks": [
+    "Проверить утверждения по первичным источникам",
+    "Указать дату проверки для меняющихся функций и условий",
+    "Не использовать медицинские, юридические или инвестиционные рекомендации",
+    "Проверить права на изображения, видео и звук",
+    "Не публиковать автоматически"
+  ]
+}
