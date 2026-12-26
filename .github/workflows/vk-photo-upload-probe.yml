@@ -14,17 +14,21 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
-      - name: Проверить, разрешена ли загрузка фото текущим токеном
+      - name: Проверить пользовательский токен для загрузки фото
         env:
-          VK_GROUP_TOKEN: ${{ secrets.VK_GROUP_TOKEN }}
+          VK_USER_TOKEN: ${{ secrets.VK_USER_TOKEN }}
           VK_GROUP_ID: ${{ vars.VK_GROUP_ID }}
         run: |
           python - <<'PY'
           import json, os, sys, urllib.parse, urllib.request
-          token = os.environ.get("VK_GROUP_TOKEN", "")
+          token = os.environ.get("VK_USER_TOKEN", "")
           group_id = os.environ.get("VK_GROUP_ID", "")
-          if not token or not group_id.isdigit():
-              print("BLOCKED: не настроены VK_GROUP_TOKEN / VK_GROUP_ID")
+          if not token:
+              print("BLOCKED: не найден GitHub Secret VK_USER_TOKEN.")
+              print("Секрет VK_GROUP_TOKEN намеренно не используется.")
+              sys.exit(1)
+          if not group_id.isdigit():
+              print("BLOCKED: не настроена GitHub Variable VK_GROUP_ID.")
               sys.exit(1)
           data = urllib.parse.urlencode({
               "group_id": group_id, "access_token": token, "v": "5.199"
@@ -43,12 +47,12 @@ jobs:
           if "error" in result:
               err = result["error"]
               print(f"BLOCKED: VK API {err.get('error_code')}: {err.get('error_msg', 'ошибка')}")
-              print("Публикации и загрузки не выполнялись.")
+              print("Фото не загружалось. Публикаций не было.")
               sys.exit(2)
           upload_url = result.get("response", {}).get("upload_url")
           if not upload_url:
               print("BLOCKED: VK не вернул адрес загрузки.")
               sys.exit(3)
-          print("SUCCESS: текущий токен получил URL загрузки фото на стену.")
-          print("Фото не загружалось. Публикаций не было.")
+          print("SUCCESS: VK принял VK_USER_TOKEN и вернул URL загрузки фото.")
+          print("Само фото не загружалось. Публикаций не было.")
           PY
