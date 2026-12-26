@@ -222,8 +222,9 @@ class MVPTests(unittest.TestCase):
             output = Path(tmp) / "dzen"
             result = build(output)
             self.assertEqual(result["approved_article_count"], 0)
-            self.assertFalse(result["public_deploy_enabled"])
+            self.assertTrue(result["public_deploy_enabled"])
             self.assertFalse(result["dzen_import_enabled"])
+            self.assertTrue(result["base_url_configured"])
             root = ET.parse(output / "rss.xml").getroot()
             self.assertEqual(root.find("channel").findall("item"), [])
 
