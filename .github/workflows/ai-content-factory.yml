@@ -4,6 +4,10 @@ on:
   push:
     paths:
       - ".github/workflows/ai-content-factory.yml"
+      - "ai-content-factory-ru/factory/**"
+      - "ai-content-factory-ru/data/**"
+      - "ai-content-factory-ru/tests/**"
+      - "docs/index.html"
   workflow_dispatch:
   schedule:
     - cron: "17 6 * * *"
