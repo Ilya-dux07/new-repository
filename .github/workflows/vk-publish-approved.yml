@@ -5,11 +5,6 @@ on:
   schedule:
     # 09:17 Moscow time (UTC+3); GitHub may delay scheduled runs.
     - cron: "17 6 * * *"
-  push:
-    paths:
-      - ".github/workflows/vk-publish-approved.yml"
-      - "ai-content-factory-ru/factory/vk_publisher.py"
-      - "ai-content-factory-ru/publish/vk-queue.json"
 
 permissions:
   contents: write
