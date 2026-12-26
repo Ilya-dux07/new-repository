@@ -23,8 +23,8 @@ async function load(){
   '<div class="card"><b>'+d.metrics.published_count+'</b><br><span class="muted">Публикаций</span></div>'+
   '<div class="card"><b>'+d.budget.max_paid_spend_rub+' ₽</b><br><span class="muted">Лимит расходов</span></div></div>'+
   '<p class="muted">Обновлено: '+new Date(d.generated_at).toLocaleString('ru-RU')+'</p><p>'+d.notice+'</p>';
-  ranking.innerHTML='<h2>Гипотезы ниш</h2><div class="card">'+d.niche_ranking.map(n=>'<p>'+n.name+' — <b>'+n.score+'</b>/10</p>').join('')+'</div>';
-  drafts.innerHTML='<h2>Черновики · требуют редакторской проверки</h2>'+d.drafts.map(x=>'<section class="card"><span class="pill">'+x.format+'</span><h3>'+x.title+'</h3><pre>'+x.body.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')+'</pre><span class="muted">Не опубликовано · требуется проверка владельца</span></section>').join('');
+  ranking.innerHTML='<h2>Гипотезы ниш</h2><div class="card">'+d.niche_ranking.map(n=>'<p>'+n.name+' — <b>'+n.score+'</b>/10</p>').join('')+'</div>'+(d.experiment?'<h2>Эксперимент: 14 дней</h2><div class="card"><p>'+d.experiment.total_queue_topics+' тем · '+d.experiment.cluster_count+' направления · '+d.experiment.status+'</p><p class="muted">Публикаций: '+d.experiment.published_count+' — пока 0, всё ждёт проверки владельца.</p></div>':'');
+  drafts.innerHTML='<h2>Черновики · требуют редакторской проверки</h2>'+d.drafts.map(x=>'<section class="card"><span class="pill">'+x.format+'</span> <span class="pill">'+(x.cluster_name||'Общий')+'</span><h3>'+x.title+'</h3><pre>'+x.body.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')+'</pre><span class="muted">Не опубликовано · требуется проверка владельца</span></section>').join('');
  }catch(e){state.textContent=e.message;}
 }load();
 </script></body></html>
