@@ -1,0 +1,91 @@
+name: VK to Dzen RSS — read-only probe
+
+on:
+  push:
+    paths:
+      - ".github/workflows/vk-to-dzen-rss-probe.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read existing VK wall post and build test RSS
+        env:
+          VK_GROUP_TOKEN: ${{ secrets.VK_GROUP_TOKEN }}
+          VK_GROUP_ID: ${{ vars.VK_GROUP_ID }}
+        run: |
+          python - <<'PY'
+          import json, os, sys, urllib.parse, urllib.request
+          from datetime import datetime, timezone
+          from email.utils import format_datetime
+          from pathlib import Path
+          from xml.etree import ElementTree as ET
+          token = os.environ.get("VK_GROUP_TOKEN", "")
+          group_id = os.environ.get("VK_GROUP_ID", "")
+          if not token or not group_id:
+              raise SystemExit("Missing VK_GROUP_TOKEN or VK_GROUP_ID GitHub secret/variable.")
+          owner_id = -abs(int(group_id))
+          params = urllib.parse.urlencode({
+              "owner_id": owner_id, "count": 100, "filter": "owner", "v": "5.199"
+          })
+          request = urllib.request.Request(
+              "https://api.vk.ru/method/wall.get?" + params,
+              headers={"Authorization": "Bearer " + token, "Accept": "application/json"}
+          )
+          with urllib.request.urlopen(request, timeout=30) as response:
+              payload = json.loads(response.read().decode("utf-8"))
+          if "error" in payload:
+              error = payload["error"]
+              raise SystemExit(
+                  "VK wall.get failed: code=" + str(error.get("error_code")) +
+                  " message=" + str(error.get("error_msg"))
+              )
+          items = payload.get("response", {}).get("items", [])
+          target = next((item for item in items if int(item.get("id", 0)) == 1), None)
+          if not target:
+              raise SystemExit("Existing reference post wall-244563382_1 was not returned by wall.get.")
+          title = "Как навести порядок в уведомлениях на Android и не пропускать важное"
+          text = (target.get("text") or "").strip()
+          if not text:
+              raise SystemExit("Reference post has no text; refusing to create an empty RSS item.")
+          post_url = "https://vk.ru/wall" + str(owner_id) + "_" + str(target["id"])
+          rss = ET.Element("rss", {"version": "2.0"})
+          channel = ET.SubElement(rss, "channel")
+          ET.SubElement(channel, "title").text = "ТЕХНОБЫТ"
+          ET.SubElement(channel, "link").text = "https://vk.ru/technob1t"
+          ET.SubElement(channel, "description").text = "Цифровой быт без переплат и неприятных сюрпризов"
+          ET.SubElement(channel, "language").text = "ru"
+          item = ET.SubElement(channel, "item")
+          ET.SubElement(item, "title").text = title
+          ET.SubElement(item, "link").text = post_url
+          ET.SubElement(item, "guid", {"isPermaLink": "false"}).text = post_url
+          ET.SubElement(item, "description").text = text
+          published = datetime.fromtimestamp(int(target.get("date", 0)), timezone.utc)
+          ET.SubElement(item, "pubDate").text = format_datetime(published)
+          out = Path("vk-dzen-rss-probe")
+          out.mkdir(exist_ok=True)
+          ET.ElementTree(rss).write(out / "rss.xml", encoding="utf-8", xml_declaration=True)
+          (out / "probe-summary.json").write_text(json.dumps({
+              "read_only": True, "created_vk_posts": 0, "post_id": int(target["id"]),
+              "post_url": post_url, "rss_items": 1,
+              "note": "Test feed only; not deployed and not submitted to Dzen."
+          }, ensure_ascii=False, indent=2), encoding="utf-8")
+          ET.parse(out / "rss.xml")
+          print("VK_READ_OK")
+          print("POST_ID=" + str(target["id"]))
+          print("RSS_XML_VALID=YES")
+          print("RSS_ITEMS=1")
+          print("NO_PUBLICATION=YES")
+          PY
+      - name: Upload test RSS artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: vk-dzen-rss-probe
+          path: vk-dzen-rss-probe
+          if-no-files-found: error
+          retention-days: 7
