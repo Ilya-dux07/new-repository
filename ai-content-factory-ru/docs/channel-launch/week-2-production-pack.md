@@ -250,6 +250,7 @@ Do not trust the logo. Do not trust urgency. Do not treat a padlock or the absen
 
 **Sources**
 - Bank of Russia — Information security FAQ: https://www.cbr.ru/faq/information_security/
+- UK Government — How to spot a fake website (technical caveat about HTTPS/padlock): https://stopthinkfraud.campaign.gov.uk/how-to-spot-fraud/how-to-spot-a-fake-website/
 - Google Chrome Help — Manage warnings about unsafe sites: https://support.google.com/chrome/answer/99020
 
 *This is general digital-safety information, not an assessment of a specific website or incident.*
@@ -362,6 +363,14 @@ Visual: final checklist and CTA.
 
 ### Clip 3 — Фишинговая страница (25–35 sec)
 «Логотип и красивый дизайн не доказывают, что сайт настоящий. Не переходите к входу по неожиданной ссылке из SMS. Откройте приложение или сайт самостоятельно. Если браузер показывает предупреждение об опасной странице — не обходите его. А отсутствие предупреждения не гарантирует безопасность».
+
+## Original visual assets (created in-repository)
+
+- [Notification settings flow](assets/notifications-flow.svg)
+- [Cache vs app storage](assets/cache-vs-storage.svg)
+- [Phishing link checklist](assets/phishing-checklist.svg)
+
+All three are original SVG diagrams created for this project. They contain no third-party logos, stock images, screenshots or fonts.
 
 ## Visual production plan — rights-safe at 0 RUB
 
