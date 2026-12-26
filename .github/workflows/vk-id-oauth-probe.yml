@@ -28,5 +28,6 @@ jobs:
           VK_ID_DEVICE_ID: ${{ secrets.VK_ID_DEVICE_ID }}
           VK_ID_CODE_VERIFIER: ${{ secrets.VK_ID_CODE_VERIFIER }}
           VK_ID_STATE: ${{ secrets.VK_ID_STATE }}
+          VK_ID_CALLBACK_STATE: ${{ secrets.VK_ID_CALLBACK_STATE }}
           VK_GROUP_ID: ${{ vars.VK_GROUP_ID }}
         run: python -m factory.vk_id_oauth_probe
