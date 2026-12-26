@@ -152,7 +152,7 @@ class MVPTests(unittest.TestCase):
         names = [
             "cover-notifications.svg", "cover-phone-storage.svg",
             "cover-battery-drain.svg", "cover-phishing-link.svg",
-            "cover-app-permissions.svg", "channel-avatar.svg", "vk-community-cover.svg"
+            "cover-app-permissions.svg"
         ]
         for name in names:
             path = asset_dir / name
@@ -161,6 +161,16 @@ class MVPTests(unittest.TestCase):
             self.assertEqual(root.tag, "{http://www.w3.org/2000/svg}svg")
             self.assertIn("viewBox", root.attrib)
             self.assertIn(root.attrib["viewBox"], ["0 0 1200 675", "0 0 512 512", "0 0 1590 400"])
+            self.assertTrue(root.find("{http://www.w3.org/2000/svg}title") is not None)
+        brand_dir = ROOT / "docs" / "brand"
+        for name, expected_viewbox in [
+            ("channel-avatar.svg", "0 0 512 512"),
+            ("vk-community-cover.svg", "0 0 1590 400"),
+        ]:
+            path = brand_dir / name
+            self.assertTrue(path.exists(), f"Missing brand asset: {name}")
+            root = ET.parse(path).getroot()
+            self.assertEqual(root.attrib.get("viewBox"), expected_viewbox)
             self.assertTrue(root.find("{http://www.w3.org/2000/svg}title") is not None)
 
     def test_focused_launch_pack_and_strategy_are_linked(self):
