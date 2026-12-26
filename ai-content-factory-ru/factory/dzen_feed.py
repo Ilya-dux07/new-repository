@@ -61,7 +61,7 @@ def approved_packs():
         if not report["eligible"]:
             continue
         content = path.read_text(encoding="utf-8")
-        title = re.search(r"^#\\s+(.+)$", content, re.MULTILINE)
+        title = re.search(r"^#\s+(.+)$", content, re.MULTILINE)
         article = section(content, "Статья")
         if title and article:
             eligible.append({"id": path.stem, "title": title.group(1).strip(),
