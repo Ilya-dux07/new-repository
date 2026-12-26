@@ -1,4 +1,4 @@
-name: VK — scheduled approved posts with cover
+name: VK — scheduled approved text posts
 
 on:
   workflow_dispatch:
@@ -30,11 +30,10 @@ jobs:
       - name: Validate publisher syntax
         working-directory: ai-content-factory-ru
         run: python -m py_compile factory/vk_publisher.py
-      - name: Publish approved queue
+      - name: Publish due approved posts
         working-directory: ai-content-factory-ru
         env:
           VK_GROUP_TOKEN: ${{ secrets.VK_GROUP_TOKEN }}
-          VK_USER_TOKEN: ${{ secrets.VK_USER_TOKEN }}
           VK_GROUP_ID: ${{ vars.VK_GROUP_ID }}
         run: python -m factory.vk_publisher
       - name: Persist deduplication state
