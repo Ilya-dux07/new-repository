@@ -226,5 +226,6 @@ class MVPTests(unittest.TestCase):
             self.assertFalse(result["dzen_import_enabled"])
             root = ET.parse(output / "rss.xml").getroot()
             self.assertEqual(root.find("channel").findall("item"), [])
-\nif __name__ == "__main__":
+
+if __name__ == "__main__":
     unittest.main()
