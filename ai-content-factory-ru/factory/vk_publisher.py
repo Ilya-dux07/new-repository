@@ -50,16 +50,27 @@ def api(method: str, params: dict, token: str) -> dict:
 def upload_cover(path: Path, group_id: int, user_token: str) -> str:
     if not path.is_file():
         raise VKError(f"Cover file does not exist: {path}")
-    if path.suffix.lower() not in {".jpg", ".jpeg", ".png"}:
-        raise VKError("VK cover must be JPG or PNG; SVG is not uploaded as a wall photo")
+    suffix = path.suffix.lower()
+    if suffix == ".svg":
+        try:
+            import cairosvg
+            data = cairosvg.svg2png(url=str(path), output_width=1200, output_height=675)
+        except Exception as exc:
+            raise VKError(f"SVG cover conversion failed ({type(exc).__name__})") from exc
+        filename = path.stem + ".png"
+        mime = "image/png"
+    elif suffix in {".jpg", ".jpeg", ".png"}:
+        data = path.read_bytes()
+        filename = path.name
+        mime = "image/png" if suffix == ".png" else "image/jpeg"
+    else:
+        raise VKError("Cover must be SVG, JPG or PNG")
     server = api("photos.getWallUploadServer", {"group_id": group_id}, user_token)
     upload_url = server.get("upload_url")
     if not upload_url:
         raise VKError("VK did not return photo upload URL")
     boundary = "----acf-" + uuid.uuid4().hex
-    data = path.read_bytes()
-    filename = path.name.replace('"', "")
-    mime = "image/png" if path.suffix.lower() == ".png" else "image/jpeg"
+    filename = filename.replace('"', "")
     body = (
         f"--{boundary}\r\nContent-Disposition: form-data; name=\"photo\"; filename=\"{filename}\"\r\n"
         f"Content-Type: {mime}\r\n\r\n"
