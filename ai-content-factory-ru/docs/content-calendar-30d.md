@@ -30,6 +30,8 @@ Status: proposed schedule; all entries are drafts until owner approval. No autom
 
 ## Week 2 — deepen the strongest practical questions
 
+Production drafts: [week-2-production-pack.md](channel-launch/week-2-production-pack.md) — 3 Dzen articles, 2 VK community posts, 2 horizontal video scripts and 3 vertical clips. Status: ready_for_editor_review; publication not approved.
+
 | Date | Dzen | VK |
 |---|---|---|
 | Mon 4 Jan | Article: Android notifications — reduce noise without missing important alerts | Short clip: notification categories |
