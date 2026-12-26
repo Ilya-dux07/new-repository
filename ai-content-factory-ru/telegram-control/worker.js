@@ -44,7 +44,7 @@ async function github(env, path, init = {}) {
 
 async function readRepoJson(env, path, fallback) {
   const file = await github(env, `contents/${path}`);
-  const bytes = Uint8Array.from(atob(file.content.replace(/\\s/g, "")), c => c.charCodeAt(0));
+  const bytes = Uint8Array.from(atob(file.content.replace(/\s/g, "")), c => c.charCodeAt(0));
   return JSON.parse(new TextDecoder().decode(bytes));
 }
 
@@ -64,7 +64,7 @@ function dueState(item, now) {
 async function handleCommand(env, message) {
   const chatId = message.chat.id;
   const raw = (message.text || "").trim();
-  const command = raw.split(/\\s+/, 1)[0].split("@")[0].toLowerCase();
+  const command = raw.split(/\s+/, 1)[0].split("@")[0].toLowerCase();
 
   if (command === "/start" || command === "/help") {
     await telegram(env, "sendMessage", {
@@ -78,7 +78,7 @@ async function handleCommand(env, message) {
         "/help — эта справка",
         "",
         "Свободные AI-промпты пока не обрабатываются: для этого нужен отдельный AI API, который не входит в бюджет 0 ₽.",
-      ].join("\\n"),
+      ].join("\n"),
     });
     return;
   }
@@ -103,7 +103,7 @@ async function handleCommand(env, message) {
           `Ожидают публикации: ${remaining.length}`,
           `Наступивших по расписанию: ${due}`,
           "Проверка публикации запускается только для approved + owner-approved + quality-gate-passed материалов.",
-        ].join("\\n"),
+        ].join("\n"),
       });
       return;
     }
@@ -115,7 +115,7 @@ async function handleCommand(env, message) {
     );
     await telegram(env, "sendMessage", {
       chat_id: chatId,
-      text: lines.length ? ["Ближайшие публикации:", ...lines].join("\\n") : "Очередь пуста: все записи уже опубликованы или отсутствуют.",
+      text: lines.length ? ["Ближайшие публикации:", ...lines].join("\n") : "Очередь пуста: все записи уже опубликованы или отсутствуют.",
     });
     return;
   }
