@@ -1,6 +1,14 @@
 name: ТЕХНОБЫТ — Dzen via official Telegram Sync Bot
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/dzen-telegram-publish.yml"
+      - "ai-content-factory-ru/factory/telegram_dzen.py"
+      - "ai-content-factory-ru/docs/editorial-packs/**"
+      - "ai-content-factory-ru/tests/**"
+      - "ai-content-factory-ru/publish/dzen-telegram-state.json"
   workflow_dispatch:
   schedule:
     - cron: "37 7 * * *"
@@ -15,7 +23,7 @@ concurrency:
 jobs:
   publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
         with:
@@ -23,8 +31,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Install SVG cover renderer
-        run: pip install CairoSVG==2.8.2
+      - name: Run regression tests
+        working-directory: ai-content-factory-ru
+        run: python -m unittest discover -s tests -v
       - name: Check release queue and publish one approved item
         working-directory: ai-content-factory-ru
         env:
@@ -39,7 +48,7 @@ jobs:
             exit 0
           fi
           git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config user.email "41898282+Ilya-dux07@users.noreply.github.com"
           git add ai-content-factory-ru/publish/dzen-telegram-state.json
           git commit -m "Record Dzen Telegram publication"
           git push
