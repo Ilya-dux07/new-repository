@@ -1,0 +1,1 @@
+Safe capability probe only. No photo upload and no publication.
