@@ -23,6 +23,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Install SVG cover renderer
+        run: pip install CairoSVG==2.8.2
       - name: Check release queue and publish one approved item
         working-directory: ai-content-factory-ru
         env:
