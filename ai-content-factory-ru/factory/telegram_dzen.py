@@ -80,7 +80,7 @@ def _api(method: str, token: str, fields: dict, photo: Path | None = None) -> di
         chunks.extend([
             f"--{boundary}\r\n".encode(),
             f'Content-Disposition: form-data; name="photo"; filename="{photo.stem}.png"\r\n'.encode(),
-            b"Content-Type: image/jpeg\r\n\r\n",
+            b"Content-Type: image/png\r\n\r\n",
             __import__("cairosvg").svg2png(bytestring=photo.read_bytes(), output_width=1200, output_height=675),
             b"\r\n",
             f"--{boundary}--\r\n".encode(),
