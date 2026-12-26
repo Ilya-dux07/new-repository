@@ -52,12 +52,16 @@ def run() -> int:
     device_id = required_env("VK_ID_DEVICE_ID")
     verifier = required_env("VK_ID_CODE_VERIFIER")
     expected_state = required_env("VK_ID_STATE")
+    callback_state = required_env("VK_ID_CALLBACK_STATE")
     group_id = required_env("VK_GROUP_ID")
 
     if not app_id.isdigit() or not group_id.isdigit():
         raise ProbeError("VK_ID_APP_ID and VK_GROUP_ID must be numeric")
     if not redirect_uri.startswith("https://"):
         raise ProbeError("VK_ID_REDIRECT_URI must use HTTPS")
+
+    if callback_state != expected_state:
+        raise ProbeError("OAuth callback state does not match the generated state; refusing token exchange")
 
     token_payload = post_form(
         TOKEN_ENDPOINT,
@@ -76,9 +80,6 @@ def run() -> int:
         error = token_payload.get("error")
         description = token_payload.get("error_description", "no description")
         raise ProbeError(f"VK ID token exchange failed: {error}: {description}")
-
-    if token_payload.get("state") != expected_state:
-        raise ProbeError("VK ID state mismatch or missing state; refusing to use returned token")
 
     access_token = token_payload.get("access_token")
     refresh_token = token_payload.get("refresh_token")
