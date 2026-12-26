@@ -111,7 +111,7 @@ async function handleCommand(env, message) {
       .sort((a, b) => new Date(a.scheduled_at) - new Date(b.scheduled_at))
       .slice(0, 10);
     const lines = next.map(item =>
-      `• ${mосква(item.scheduled_at)} — ${item.title || item.id} (${dueState(item, now)})`
+      `• ${moscow(item.scheduled_at)} — ${item.title || item.id} (${dueState(item, now)})`
     );
     await telegram(env, "sendMessage", {
       chat_id: chatId,
@@ -139,7 +139,7 @@ async function handleCommand(env, message) {
   });
 }
 
-function mосква(iso) {
+function moscow(iso) {
   return moscowDate(iso);
 }
 
