@@ -15,30 +15,30 @@ CHANNEL_DESCRIPTION = "Практические инструкции о смар
 
 
 def section(markdown, heading):
-    match = re.search(rf"^##?\\s+{re.escape(heading)}[^\\n]*\\n(.*?)(?=^##?\\s+|\\Z)",
+    match = re.search(rf"^##?\s+{re.escape(heading)}[^\n]*\n(.*?)(?=^##?\s+|\Z)",
                       markdown, re.MULTILINE | re.DOTALL | re.IGNORECASE)
     return match.group(1).strip() if match else ""
 
 
 def markdown_to_html(source):
     blocks = []
-    for raw in re.split(r"\\n\\s*\\n", source.strip()):
+    for raw in re.split(r"\n\s*\n", source.strip()):
         value = raw.strip()
         if not value:
             continue
         if value.startswith("#"):
             level = min(len(value) - len(value.lstrip("#")), 6)
             blocks.append(f"<h{level}>{escape(value[level:].strip())}</h{level}>")
-        elif re.match(r"^[-*]\\s+", value):
-            items = re.findall(r"^[-*]\\s+(.+)$", value, re.MULTILINE)
+        elif re.match(r"^[-*]\s+", value):
+            items = re.findall(r"^[-*]\s+(.+)$", value, re.MULTILINE)
             blocks.append("<ul>" + "".join(f"<li>{escape(x)}</li>" for x in items) + "</ul>")
-        elif re.match(r"^\\d+[.)]\\s+", value):
-            items = re.findall(r"^\\d+[.)]\\s+(.+)$", value, re.MULTILINE)
+        elif re.match(r"^\d+[.)]\s+", value):
+            items = re.findall(r"^\d+[.)]\s+(.+)$", value, re.MULTILINE)
             blocks.append("<ol>" + "".join(f"<li>{escape(x)}</li>" for x in items) + "</ol>")
         else:
-            clean = re.sub(r"\\*\\*(.+?)\\*\\*", r"\\1", value)
+            clean = re.sub(r"\*\*(.+?)\*\*", r"\1", value)
             blocks.append(f"<p>{escape(clean).replace(chr(10), '<br>')}</p>")
-    return "\\n".join(blocks)
+    return "\n".join(blocks)
 
 
 def approved_packs():
@@ -49,16 +49,16 @@ def approved_packs():
         content = path.read_text(encoding="utf-8")
         status_line = next((x for x in content.splitlines() if x.startswith("- Статус:")), "")
         final_line = next((x for x in content.splitlines() if x.startswith("**Финальный статус:**")), "")
-        status_match = re.search(r".(.+?).", status_line)
-        final_match = re.search(r".(.+?).", final_line)
-        checklist = re.findall(r"^\\s*-\\s*\\[([ xX])\\]", content, re.MULTILINE)
-        if not status_match or status_match.group(1).strip().lower() != "approved":
-            continue
-        if not final_match or final_match.group(1).strip().lower() != "approved":
+        status_parts = status_line.split(chr(96))
+        final_parts = final_line.split(chr(96))
+        status = status_parts[1].strip().lower() if len(status_parts) > 2 else ""
+        final_status = final_parts[1].strip().lower() if len(final_parts) > 2 else ""
+        checklist = re.findall(r"^\s*-\s*\[([ xX])\]", content, re.MULTILINE)
+        if status != "approved" or final_status != "approved":
             continue
         if not checklist or any(mark.lower() != "x" for mark in checklist):
             continue
-        title = re.search(r"^#\\s+(.+)$", content, re.MULTILINE)
+        title = re.search(r"^#\s+(.+)$", content, re.MULTILINE)
         article = section(content, "Статья")
         if title and article:
             eligible.append({"id": path.stem, "title": title.group(1).strip(),
@@ -91,7 +91,7 @@ def build(output_dir=OUTPUT):
     rss = ET.Element("rss", {"version": "2.0"})
     rss.append(channel)
     ET.ElementTree(rss).write(output_dir / "rss.xml", encoding="utf-8", xml_declaration=True)
-    index = "<!doctype html><html lang='ru'><meta charset='utf-8'><title>ТЕХНОБЫТ</title><body><h1>ТЕХНОБЫТ</h1><p>Staging preview; public deployment and Dzen import are disabled.</p><p>Approved articles: " + str(len(articles)) + "</p><ul>" + "".join(cards) + "</ul><a href='rss.xml'>RSS</a></body></html>"
+    index = "<!doctype html><html lang='ru'><meta charset='utf-8'><title>ТЕХНОБЫТ</title><body><h1>ТЕХНОБЫТ</h1><p>Предпросмотр сборки; публичная публикация и импорт в Дзен выключены.</p><p>Одобренных статей: " + str(len(articles)) + "</p><ul>" + "".join(cards) + "</ul><a href='rss.xml'>RSS</a></body></html>"
     (output_dir / "index.html").write_text(index, encoding="utf-8")
     manifest = {"approved_article_count": len(articles), "public_deploy_enabled": False,
                 "dzen_import_enabled": False, "base_url_configured": False,
