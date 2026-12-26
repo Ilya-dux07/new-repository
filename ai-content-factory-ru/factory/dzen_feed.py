@@ -1,4 +1,4 @@
-"""Build a Dzen RSS/site staging bundle; never publish it."""
+"""Build public static Dzen RSS and article pages; Dzen import stays gated."""
 from datetime import datetime, timezone
 from html import escape
 from pathlib import Path
