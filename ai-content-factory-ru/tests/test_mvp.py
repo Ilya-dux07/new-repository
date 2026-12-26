@@ -46,17 +46,24 @@ class MVPTests(unittest.TestCase):
         self.assertTrue(all(d["metrics"]["impressions"] is None for d in drafts))
 
     def test_provider_neutral_prompt_pack_is_complete(self):
-        prompt_files = [
-            ROOT / "docs" / "prompts" / "00-editorial-system-prompt.md",
-            ROOT / "docs" / "prompts" / "10-article-prompt.md",
-            ROOT / "docs" / "prompts" / "20-social-post-prompt.md",
-            ROOT / "docs" / "prompts" / "30-short-video-prompt.md",
+        names = [
+            "00-editorial-system-prompt.md",
+            "10-article-prompt.md",
+            "20-social-post-prompt.md",
+            "30-short-video-prompt.md",
+            "40-research-brief-prompt.md",
+            "50-fact-check-prompt.md",
+            "60-repurpose-approved-content-prompt.md",
         ]
+        prompt_files = [ROOT / "docs" / "prompts" / name for name in names]
         for path in prompt_files:
             self.assertTrue(path.exists(), f"Missing prompt: {path}")
             self.assertGreater(path.stat().st_size, 500)
         for path in prompt_files[1:]:
             self.assertIn("00-editorial-system-prompt.md", path.read_text(encoding="utf-8"))
+        index = (ROOT / "docs" / "prompts" / "README.md").read_text(encoding="utf-8")
+        for name in names:
+            self.assertIn(name, index)
 
     def test_editorial_quality_gate_has_fact_check_and_human_release(self):
         path = ROOT / "docs" / "operations" / "editorial-quality-gate.md"
