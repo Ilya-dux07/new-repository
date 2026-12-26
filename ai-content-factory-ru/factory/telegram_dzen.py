@@ -125,7 +125,7 @@ def publish_one() -> int:
     cover = cover_map.get(candidate["id"])
     if cover and cover.exists():
         result = _api("sendPhoto", token, {
-            "chat_id": channel, "caption": candidate["text"], "parse_mode": "",
+            "chat_id": channel, "caption": candidate["text"],
         }, cover)
     else:
         result = _api("sendMessage", token, {
