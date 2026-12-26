@@ -8,6 +8,7 @@ class Niche:
     production_ease: float
     monetization: float
     evergreen: float
+    evidence_status: str = "hypothesis_only"
 
     def score(self):
         return round(self.demand * .28 + (10-self.competition) * .18 +
@@ -17,15 +18,16 @@ class Niche:
     def to_dict(self):
         result = asdict(self)
         result["score"] = self.score()
+        result["score_warning"] = "Editorial hypothesis, not measured search volume or guaranteed reach."
         return result
 
-# Начальные гипотезы. Значения не являются результатами исследования рынка.
+# Scores are prioritization hypotheses, not Wordstat data or measured platform reach.
 CANDIDATE_NICHES = [
-    Niche("Практические инструкции и цифровые инструменты", 7, 5, 9, 7, 9),
-    Niche("Технологии и искусственный интеллект", 9, 8, 8, 8, 7),
-    Niche("Истории, факты и научпоп", 8, 7, 7, 5, 8),
-    Niche("Карьера и навыки для работы", 7, 6, 8, 8, 9),
-    Niche("Хобби и узкие сообщества", 6, 5, 8, 6, 8),
+    Niche("Цифровой быт: смартфоны, приложения и безопасность", 8, 6, 9, 8, 9),
+    Niche("Выбор и совместимость бытовой электроники", 8, 7, 7, 9, 7),
+    Niche("Практические инструкции для дома и быта", 7, 6, 8, 6, 8),
+    Niche("Новости технологий и искусственного интеллекта", 8, 9, 7, 7, 5),
+    Niche("Истории, факты и научпоп", 7, 8, 7, 5, 7),
 ]
 
 def rank_niches():
