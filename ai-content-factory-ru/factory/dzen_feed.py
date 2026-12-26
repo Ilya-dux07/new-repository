@@ -3,13 +3,15 @@ from datetime import datetime, timezone
 from html import escape
 from pathlib import Path
 import json
+import os
 import re
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 PACKS = ROOT / "docs" / "editorial-packs"
-OUTPUT = ROOT / "build" / "dzen"
-BASE_URL = "https://example.invalid"
+REPO_ROOT = ROOT.parent
+OUTPUT = REPO_ROOT / "docs" / "dzen"
+BASE_URL = os.environ.get("DZEN_PUBLIC_BASE_URL", "https://ilya-dux07.github.io/new-repository/dzen").rstrip("/")
 CHANNEL_TITLE = "ТЕХНОБЫТ — цифровой быт без переплат"
 CHANNEL_DESCRIPTION = "Практические инструкции о смартфонах, Android и цифровой безопасности."
 
@@ -97,11 +99,11 @@ def build(output_dir=OUTPUT):
     ET.ElementTree(rss).write(output_dir / "rss.xml", encoding="utf-8", xml_declaration=True)
     index = "<!doctype html><html lang='ru'><meta charset='utf-8'><title>ТЕХНОБЫТ</title><body><h1>ТЕХНОБЫТ</h1><p>Предпросмотр сборки; публичная публикация и импорт в Дзен выключены.</p><p>Одобренных статей: " + str(len(articles)) + "</p><ul>" + "".join(cards) + "</ul><a href='rss.xml'>RSS</a></body></html>"
     (output_dir / "index.html").write_text(index, encoding="utf-8")
-    manifest = {"approved_article_count": len(articles), "public_deploy_enabled": False,
-                "dzen_import_enabled": False, "base_url_configured": False,
+    manifest = {"approved_article_count": len(articles), "public_deploy_enabled": True,
+                "dzen_import_enabled": False, "base_url_configured": BASE_URL.startswith("https://") and "example.invalid" not in BASE_URL,
                 "generated_at": now.isoformat()}
     (output_dir / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"Dzen staging bundle: {len(articles)} approved articles; public deploy disabled.")
+    print(f"Dzen RSS bundle: {len(articles)} approved articles; feed URL: {BASE_URL}/rss.xml; import remains disabled until connected in Dzen Studio.")
     return manifest
 
 
