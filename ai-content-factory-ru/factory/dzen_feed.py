@@ -10,7 +10,7 @@ import xml.etree.ElementTree as ET
 import cairosvg
 
 from .visuals import render_cover
-from .quality_gate import evaluate_pack
+from .quality_gate import evaluate_pack, evaluate_all
 
 ROOT = Path(__file__).resolve().parents[1]
 PACKS = ROOT / "docs" / "editorial-packs"
@@ -72,6 +72,7 @@ def approved_packs():
 def build(output_dir=OUTPUT, articles=None):
     output_dir = Path(output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
+    gate_report = evaluate_all()
     articles = approved_packs() if articles is None else articles
     now = datetime.now(timezone.utc)
     channel = ET.Element("channel")
@@ -121,7 +122,8 @@ def build(output_dir=OUTPUT, articles=None):
         "<!doctype html><html lang='ru'><meta charset='utf-8'><title>ТЕХНОБЫТ</title>"
         "<body><h1>ТЕХНОБЫТ</h1>"
         "<p>Предпросмотр сборки; импорт в Дзен выключен до подтверждения совместимости источника.</p>"
-        f"<p>Одобренных статей: {len(articles)}</p><ul>{''.join(cards)}</ul>"
+        f"<p>Материалов, прошедших gate: {gate_report['eligible_count']} из {gate_report['total']}</p>"
+        f"<p>Статей в RSS: {len(articles)}</p><ul>{''.join(cards)}</ul>"
         "<a href='rss.xml'>RSS</a></body></html>"
     )
     (output_dir / "index.html").write_text(index, encoding="utf-8")
@@ -131,6 +133,7 @@ def build(output_dir=OUTPUT, articles=None):
         "dzen_import_enabled": False,
         "base_url_configured": BASE_URL.startswith("https://") and "example.invalid" not in BASE_URL,
         "covers_generated": len(articles),
+        "quality_gate": gate_report,
         "generated_at": now.isoformat(),
     }
     (output_dir / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
