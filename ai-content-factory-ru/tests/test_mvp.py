@@ -215,5 +215,16 @@ class MVPTests(unittest.TestCase):
         self.assertIn("needs_sources", queue["clusters"][1]["topic_status"])
         self.assertFalse(queue["rules"]["auto_publish"])
 
-if __name__ == "__main__":
+
+    def test_dzen_staging_bundle_excludes_unapproved_editorial_packs(self):
+        from factory.dzen_feed import build
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp) / "dzen"
+            result = build(output)
+            self.assertEqual(result["approved_article_count"], 0)
+            self.assertFalse(result["public_deploy_enabled"])
+            self.assertFalse(result["dzen_import_enabled"])
+            root = ET.parse(output / "rss.xml").getroot()
+            self.assertEqual(root.find("channel").findall("item"), [])
+\nif __name__ == "__main__":
     unittest.main()
