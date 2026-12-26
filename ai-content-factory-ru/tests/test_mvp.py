@@ -227,5 +227,12 @@ class MVPTests(unittest.TestCase):
             root = ET.parse(output / "rss.xml").getroot()
             self.assertEqual(root.find("channel").findall("item"), [])
 
+
+    def test_dzen_telegram_publisher_fails_closed_without_approved_material(self):
+        from factory.telegram_dzen import approved_candidates
+        # Existing packs are review drafts, not release-approved content.
+        self.assertEqual(approved_candidates(), [])
+
+
 if __name__ == "__main__":
     unittest.main()
