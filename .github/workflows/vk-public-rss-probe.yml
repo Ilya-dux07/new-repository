@@ -1,0 +1,110 @@
+name: Public VK post to test RSS (no token)
+
+on:
+  push:
+    paths:
+      - ".github/workflows/vk-public-rss-probe.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch the existing public VK post without credentials
+        run: |
+          python - <<'PY'
+          import json, re, urllib.request
+          from datetime import datetime, timezone
+          from email.utils import format_datetime
+          from html import unescape
+          from pathlib import Path
+          from xml.etree import ElementTree as ET
+
+          post_id = "wall-244563382_1"
+          urls = [
+              "https://vk.ru/" + post_id,
+              "https://m.vk.com/" + post_id,
+              "https://vk.com/" + post_id,
+          ]
+          html = None
+          final_url = None
+          errors = []
+          for url in urls:
+              try:
+                  req = urllib.request.Request(url, headers={
+                      "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/120 Safari/537.36",
+                      "Accept-Language": "ru-RU,ru;q=0.9,en;q=0.5"
+                  })
+                  with urllib.request.urlopen(req, timeout=25) as response:
+                      raw = response.read(5_000_000)
+                      html = raw.decode("utf-8", "replace")
+                      final_url = response.geturl()
+                  if html:
+                      break
+              except Exception as exc:
+                  errors.append(url + ": " + type(exc).__name__ + ": " + str(exc)[:180])
+          if not html:
+              raise SystemExit("PUBLIC_FETCH_FAILED; " + " | ".join(errors))
+
+          def meta(prop):
+              patterns = [
+                  r'<meta[^>]+(?:property|name)=["\\']' + re.escape(prop) + r'["\\'][^>]+content=["\\'](.*?)["\\']',
+                  r'<meta[^>]+content=["\\'](.*?)["\\'][^>]+(?:property|name)=["\\']' + re.escape(prop) + r'["\\']',
+              ]
+              for pattern in patterns:
+                  m = re.search(pattern, html, re.I | re.S)
+                  if m:
+                      return unescape(re.sub(r"\\s+", " ", m.group(1))).strip()
+              return ""
+
+          title = meta("og:title") or meta("twitter:title")
+          description = meta("og:description") or meta("description") or meta("twitter:description")
+          canonical = re.search(r'<link[^>]+rel=["\\']canonical["\\'][^>]+href=["\\']([^"\\']+)', html, re.I)
+          link = unescape(canonical.group(1)) if canonical else "https://vk.ru/" + post_id
+          # Remove generic VK boilerplate; do not fabricate a full article from metadata.
+          if not title and not description:
+              raise SystemExit("PUBLIC_PAGE_FETCHED_BUT_NO_USABLE_METADATA; page may require JS/login.")
+          if not description or len(description) < 40:
+              raise SystemExit("PUBLIC_METADATA_INSUFFICIENT_FOR_FULL_ARTICLE_RSS; title exists but no meaningful full text.")
+          rss = ET.Element("rss", {"version": "2.0"})
+          channel = ET.SubElement(rss, "channel")
+          ET.SubElement(channel, "title").text = "ТЕХНОБЫТ"
+          ET.SubElement(channel, "link").text = "https://vk.ru/technob1t"
+          ET.SubElement(channel, "description").text = "Цифровой быт без переплат и неприятных сюрпризов"
+          ET.SubElement(channel, "language").text = "ru"
+          item = ET.SubElement(channel, "item")
+          ET.SubElement(item, "title").text = title
+          ET.SubElement(item, "link").text = link
+          ET.SubElement(item, "guid", {"isPermaLink": "false"}).text = post_id
+          ET.SubElement(item, "description").text = description
+          ET.SubElement(item, "pubDate").text = format_datetime(datetime.now(timezone.utc))
+          out = Path("vk-public-rss-probe")
+          out.mkdir()
+          ET.ElementTree(rss).write(out / "rss.xml", encoding="utf-8", xml_declaration=True)
+          (out / "probe-summary.json").write_text(json.dumps({
+              "credential_free": True,
+              "source_url": final_url,
+              "canonical_url": link,
+              "og_title_found": bool(title),
+              "og_description_length": len(description),
+              "rss_items": 1,
+              "xml_valid": True,
+              "limitations": "RSS description uses only public page metadata, not guaranteed full article text. Feed is an artifact only; it is not publicly hosted or submitted to Dzen."
+          }, ensure_ascii=False, indent=2), encoding="utf-8")
+          ET.parse(out / "rss.xml")
+          print("PUBLIC_FETCH_OK")
+          print("TITLE_FOUND=" + str(bool(title)))
+          print("DESCRIPTION_LENGTH=" + str(len(description)))
+          print("RSS_XML_VALID=YES")
+          print("NO_TOKEN_NO_PUBLICATION=YES")
+          PY
+      - name: Keep the test feed private to this workflow run
+        uses: actions/upload-artifact@v4
+        with:
+          name: vk-public-rss-probe
+          path: vk-public-rss-probe
+          if-no-files-found: error
+          retention-days: 7
