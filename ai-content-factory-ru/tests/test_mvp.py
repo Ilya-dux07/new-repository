@@ -86,7 +86,12 @@ class MVPTests(unittest.TestCase):
                              "не означает одобрение"]:
                 self.assertIn(required.lower(), content.lower())
             self.assertIn("https://", content)
+            self.assertIn("ready_for_editor_review", content)
             self.assertNotIn("published", content.split("Финальный статус:")[0].lower())
+            claim_rows = [line for line in content.splitlines()
+                          if line.startswith("|") and not line.startswith("|---")]
+            self.assertGreaterEqual(len(claim_rows), 4, f"Insufficient claim register: {name}")
+            self.assertNotIn("требуется проверка / зависит от модели и контекста", content.lower())
         index = (pack_dir / "README.md").read_text(encoding="utf-8")
         self.assertEqual(index.count(".md)"), 12)
 
