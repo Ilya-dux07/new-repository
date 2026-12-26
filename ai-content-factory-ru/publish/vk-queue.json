@@ -10,7 +10,8 @@
       "sources": [
         "https://learn.chatgpt.com/docs/customization/overview",
         "https://code.claude.com/docs/en/skills"
-      ]
+      ],
+      "title": "Skills для ИИ-агента: перестань каждый раз объяснять одно и то же"
     },
     {
       "id": "ai-practice-token-saving-2026-12-28",
@@ -22,7 +23,8 @@
       "sources": [
         "https://learn.chatgpt.com/docs/customization/overview",
         "https://code.claude.com/docs/en/features-overview"
-      ]
+      ],
+      "title": "Как экономить токены: не загружай весь проект в каждый запрос"
     },
     {
       "id": "ai-practice-agents-md-2026-12-29",
@@ -33,7 +35,8 @@
       "text": "Если Codex каждый раз забывает команды запуска, структуру проекта и правила разработки — добавь AGENTS.md в репозиторий.\n\nЧто туда положить:\n• краткую архитектуру и расположение важных папок;\n• команды install, test, lint и build;\n• стиль кода и соглашения проекта;\n• ограничения: что нельзя менять и какие действия запрещены;\n• критерии готовности задачи.\n\nДержи файл компактным. Не превращай его в энциклопедию: длинные процедуры лучше вынести в Skills, а специфичные правила — ближе к соответствующим папкам.\n\nБазовый шаблон: «Перед изменениями изучи релевантные файлы. Составь план. После изменений запусти указанные тесты. В отчёте перечисли изменённые файлы и фактические результаты проверок».\n\nОфициально: https://learn.chatgpt.com/docs/agent-configuration/agents-md\n\n#Codex #AGENTSmd #Разработка #ИИ",
       "sources": [
         "https://learn.chatgpt.com/docs/agent-configuration/agents-md"
-      ]
+      ],
+      "title": "AGENTS.md в Codex: один файл, который задаёт правила проекта"
     },
     {
       "id": "ai-practice-claude-skills-2026-12-30",
@@ -45,7 +48,8 @@
       "sources": [
         "https://code.claude.com/docs/en/features-overview",
         "https://code.claude.com/docs/en/skills"
-      ]
+      ],
+      "title": "CLAUDE.md или Skill: что куда складывать в Claude Code"
     },
     {
       "id": "ai-practice-agent-design-2026-12-31",
@@ -57,7 +61,8 @@
       "sources": [
         "https://learn.chatgpt.com/docs/customization/overview",
         "https://code.claude.com/docs/en/overview"
-      ]
+      ],
+      "title": "Свой AI-агент: начни не с модели, а с чёткой задачи"
     },
     {
       "id": "ai-practice-mcp-vs-skills-2027-01-01",
@@ -69,7 +74,8 @@
       "sources": [
         "https://learn.chatgpt.com/docs/customization/overview",
         "https://code.claude.com/docs/en/overview"
-      ]
+      ],
+      "title": "MCP и Skills — не одно и то же. Вот простое различие"
     },
     {
       "id": "ai-practice-progressive-context-2027-01-02",
@@ -80,7 +86,8 @@
       "text": "Полезный принцип для больших наборов инструкций — progressive disclosure, или постепенное раскрытие контекста.\n\nВместо того чтобы загружать агенту десятки страниц сразу, раздели знания на уровни:\n1. Короткое описание навыка — чтобы агент мог понять, подходит ли он к задаче.\n2. Основной SKILL.md — конкретный рабочий процесс.\n3. Дополнительные справочники и примеры — только когда они понадобятся.\n\nТак агент сначала выбирает нужный инструмент по описанию, а затем читает подробности. Это помогает не расходовать контекст на инструкции, которые не относятся к текущей задаче.\n\nНе прячь критичные правила безопасности в редко загружаемые файлы: обязательные ограничения должны быть доступны всегда.\n\nПодробнее: https://learn.chatgpt.com/docs/build-skills\n\n#Контекст #Токены #Skills #Codex #AI",
       "sources": [
         "https://learn.chatgpt.com/docs/build-skills"
-      ]
+      ],
+      "title": "Progressive disclosure: как не забивать контекст агента инструкциями"
     }
   ]
 }
