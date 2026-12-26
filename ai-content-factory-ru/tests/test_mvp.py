@@ -64,6 +64,8 @@ class MVPTests(unittest.TestCase):
         index = (ROOT / "docs" / "prompts" / "README.md").read_text(encoding="utf-8")
         for name in names:
             self.assertIn(name, index)
+        repurpose = (ROOT / "docs" / "prompts" / "60-repurpose-approved-content-prompt.md").read_text(encoding="utf-8")
+        self.assertIn("00-editorial-system-prompt.md", repurpose)
 
     def test_editorial_quality_gate_has_fact_check_and_human_release(self):
         path = ROOT / "docs" / "operations" / "editorial-quality-gate.md"
