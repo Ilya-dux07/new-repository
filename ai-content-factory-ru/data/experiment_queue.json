@@ -21,7 +21,7 @@
   "clusters": [
     {
       "id": "A",
-      "name": "Smartphone and Android practical help",
+      "name": "Смартфоны и Android",
       "hypothesis": "Searchable device problem-solving can earn repeat reads and useful saves.",
       "topics": [
         "Как убрать лишние уведомления на Android и не пропустить важное",
@@ -38,7 +38,7 @@
     },
     {
       "id": "B",
-      "name": "Digital safety and account hygiene",
+      "name": "Цифровая безопасность и защита аккаунтов",
       "hypothesis": "Clear safety explainers can generate shares and trust when claims are grounded in primary sources.",
       "topics": [
         "Как проверить ссылку до ввода пароля: признаки поддельной страницы",
@@ -55,7 +55,7 @@
     },
     {
       "id": "C",
-      "name": "Electronics choice and compatibility",
+      "name": "Выбор электроники и совместимость",
       "hypothesis": "Neutral compatibility and specification explainers can earn saves and later support relevant partner recommendations.",
       "topics": [
         "USB-C и USB Power Delivery: почему разъём не гарантирует быструю зарядку",
