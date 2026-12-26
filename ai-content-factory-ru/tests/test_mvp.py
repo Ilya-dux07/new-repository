@@ -218,7 +218,7 @@ class MVPTests(unittest.TestCase):
 
     def test_automated_quality_gate_passes_complete_editorial_fixture(self):
         from factory.quality_gate import evaluate_pack
-        fixture = """# Тестовая статья
+        fixture = """# Тестовый материал
 - Статус: `ready_for_editor_review`
 **Финальный статус:** `ready_for_editor_review`
 
