@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Content Factory RU</title>
+<style>
+body{font:16px system-ui,sans-serif;max-width:980px;margin:40px auto;padding:0 18px;background:#10151d;color:#edf2f7}
+.muted{color:#aab6c5}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.card{background:#1b2532;border:1px solid #344255;border-radius:12px;padding:16px;margin:12px 0}
+.pill{display:inline-block;padding:4px 9px;border-radius:20px;background:#344255;font-size:13px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#111923;padding:12px;border-radius:8px}
+</style></head><body>
+<h1>AI Content Factory RU</h1><div class="muted">Панель MVP · пакетное обновление через GitHub Actions</div>
+<div id="state" class="card">Загружаю отчёт…</div><div id="drafts"></div>
+<script>
+async function load(){
+ const state=document.getElementById('state'), drafts=document.getElementById('drafts');
+ try{
+  const r=await fetch('./data/latest.json?ts='+Date.now());
+  if(!r.ok) throw new Error('Отчёт ещё не создан. Запусти workflow в GitHub Actions.');
+  const d=await r.json();
+  state.innerHTML=`<span class="pill">${d.version}</span><h2>${d.selected_niche.name}</h2>
+  <div class="grid"><div class="card"><b>${d.metrics.draft_count}</b><br><span class="muted">Черновиков</span></div>
+  <div class="card"><b>${d.metrics.published_count}</b><br><span class="muted">Публикаций</span></div>
+  <div class="card"><b>${d.budget.max_paid_spend_rub} ₽</b><br><span class="muted">Лимит расходов</span></div></div>
+  <p class="muted">Обновлено: ${new Date(d.generated_at).toLocaleString('ru-RU')}</p><p>${d.notice}</p>`;
+  drafts.innerHTML='<h2>Черновики</h2>'+d.drafts.map(x=>`<section class="card"><span class="pill">${x.format}</span><h3>${x.title}</h3><pre>${x.body.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')}</pre><span class="muted">Требуется проверка владельца</span></section>`).join('');
+ }catch(e){state.textContent=e.message;}
+} load();
+</script></body></html>
