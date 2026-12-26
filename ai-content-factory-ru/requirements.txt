@@ -1,1 +1,2 @@
 # MVP uses Python standard library only.
+cairosvg>=2.7,<3
