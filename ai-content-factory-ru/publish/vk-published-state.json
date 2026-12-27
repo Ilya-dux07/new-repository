@@ -7,6 +7,14 @@
       "published_at_unix": 1798280868,
       "scheduled_at": "2026-12-26T13:26:00+03:00",
       "attachment": null
+    },
+    "ai-practice-skills-2026-12-27": {
+      "post_id": 5,
+      "url": "https://vk.ru/wall-244563382_5",
+      "published_at_unix": 1798378064,
+      "scheduled_at": "2026-12-27T09:17:00+03:00",
+      "attachment": null,
+      "verification": "wall.post_acknowledged"
     }
   }
 }
