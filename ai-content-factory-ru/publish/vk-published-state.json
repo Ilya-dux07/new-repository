@@ -15,6 +15,14 @@
       "scheduled_at": "2026-12-27T09:17:00+03:00",
       "attachment": null,
       "verification": "wall.post_acknowledged"
+    },
+    "ai-practice-token-saving-2026-12-28": {
+      "post_id": 6,
+      "url": "https://vk.ru/wall-244563382_6",
+      "published_at_unix": 1798476616,
+      "scheduled_at": "2026-12-28T09:17:00+03:00",
+      "attachment": null,
+      "verification": "wall.post_acknowledged"
     }
   }
 }
