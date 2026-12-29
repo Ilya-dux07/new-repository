@@ -23,6 +23,14 @@
       "scheduled_at": "2026-12-28T09:17:00+03:00",
       "attachment": null,
       "verification": "wall.post_acknowledged"
+    },
+    "ai-practice-agents-md-2026-12-29": {
+      "post_id": 9,
+      "url": "https://vk.ru/wall-244563382_9",
+      "published_at_unix": 1798531398,
+      "scheduled_at": "2026-12-29T09:17:00+03:00",
+      "attachment": "photo-244563382_457239032",
+      "verification": "wall.post_acknowledged"
     }
   }
 }
