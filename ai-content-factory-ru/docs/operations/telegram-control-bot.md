@@ -7,7 +7,7 @@ This is a private Telegram control surface for the existing content factory. It 
 Commands:
 - `/status` — reads the queue and publication state from GitHub.
 - `/queue` — shows the next ten unpublished items.
-- `/publish` — dispatches the existing VK publisher workflow. The publisher still enforces the scheduled time, approval flags, HTTPS sources, VK read-back verification and duplicate protection.
+- `/publish` — dispatches the existing VK publisher workflow. The publisher still enforces the scheduled time, approval flags, HTTPS sources, `wall.post` `post_id` acknowledgement (`verification: wall.post_acknowledged`) and duplicate protection. `wall.getById` is not used because it fails with VK API error 27 for the community token.
 - `/help` — help.
 - Natural-language requests such as «покажи очередь», «что уже опубликовано?» and «опубликуй наступившие одобренные посты» are interpreted by the model.
 - Other requests receive a text response or draft in Telegram. The bot does not write drafts into Notion/GitHub yet.
