@@ -12,6 +12,65 @@
         "publish/telegram-media/2026-12-26_agent_quality_infographic.jpg"
       ],
       "verification": "telegram_api_acknowledged"
+    },
+    "tg-post-2026-12-27-skills": {
+      "chat_id": "@AI_Training_Factory",
+      "message_id": 14,
+      "url": "https://t.me/AI_Training_Factory/14",
+      "published_at_unix": 1798634223,
+      "scheduled_at": "2026-12-27T09:17:00+03:00",
+      "format": "telegram_post",
+      "method": "sendPhoto",
+      "media": [
+        "publish/telegram-media/2026-12-27_skills_infographic.jpg"
+      ],
+      "verification": "telegram_api_acknowledged"
+    },
+    "tg-post-2026-12-28-token-saving": {
+      "chat_id": "@AI_Training_Factory",
+      "message_id": 15,
+      "url": "https://t.me/AI_Training_Factory/15",
+      "published_at_unix": 1798634225,
+      "scheduled_at": "2026-12-28T09:17:00+03:00",
+      "format": "telegram_post",
+      "method": "sendPhoto",
+      "media": [
+        "publish/telegram-media/2026-12-28_context_budget_infographic.jpg"
+      ],
+      "verification": "telegram_api_acknowledged"
+    },
+    "tg-post-2026-12-29-agents-md": {
+      "chat_id": "@AI_Training_Factory",
+      "message_id": 16,
+      "url": "https://t.me/AI_Training_Factory/16",
+      "published_at_unix": 1798634226,
+      "scheduled_at": "2026-12-29T09:17:00+03:00",
+      "format": "telegram_post",
+      "method": "sendMediaGroup",
+      "media": [
+        "publish/telegram-media/2026-12-29_agents_md_infographic.jpg",
+        "publish/telegram-media/2026-12-29_agents_md_infographic_2.jpg",
+        "publish/telegram-media/2026-12-29_agents_md_infographic_3.jpg"
+      ],
+      "verification": "telegram_api_acknowledged",
+      "message_ids": [
+        16,
+        17,
+        18
+      ]
+    },
+    "tg-post-2026-12-30-claude-md-skill": {
+      "chat_id": "@AI_Training_Factory",
+      "message_id": 19,
+      "url": "https://t.me/AI_Training_Factory/19",
+      "published_at_unix": 1798634231,
+      "scheduled_at": "2026-12-30T09:17:00+03:00",
+      "format": "telegram_post",
+      "method": "sendPhoto",
+      "media": [
+        "publish/telegram-media/2026-12-30_claude_md_skill_infographic.jpg"
+      ],
+      "verification": "telegram_api_acknowledged"
     }
   }
 }
