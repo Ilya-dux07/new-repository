@@ -39,6 +39,166 @@
         "repeats_checked": "Пост от 26.12.2026 перенесен из календаря Notion в Telegram по прямому запросу владельца"
       },
       "text": "Хочешь, чтобы AI-агент работал автономно? Не начинай с фразы «сделай все сам». Сначала придумай, как проверишь его результат\n\nМинимальный чек-лист перед запуском:\n1. Один конкретный сценарий: не «помогай с разработкой», а, например, «проверь PR по чек-листу»\n2. Понятный вход: какие файлы, данные и ограничения получает агент\n3. Критерии готовности: по каким признакам результат считается правильным\n4. Ограниченные инструменты: только те доступы, которые действительно нужны\n5. Границы автономности: что агент может сделать сам, а где обязан остановиться и спросить человека\n6. Тестовые примеры: проверь сценарий на нескольких реальных задачах до расширения полномочий\n\nЕсли результат нельзя проверить, автономность превращается в лотерею. Сначала добейся стабильного качества на одной узкой задаче, и только потом расширяй возможности агента\n\n#AIагенты #Автоматизация #Codex #ClaudeCode #Разработка"
+    },
+    {
+      "id": "tg-post-2026-12-27-skills",
+      "date": "2026-12-27",
+      "time_msk": "09:17",
+      "scheduled_at": "2026-12-27T09:17:00+03:00",
+      "title": "Skills для ИИ-агента: перестань каждый раз объяснять одно и то же",
+      "format": "telegram_post",
+      "rubric": "Практическое применение ИИ",
+      "status": "approved",
+      "publication_mode": "production",
+      "test_only": false,
+      "approved_by_owner": true,
+      "quality_gate_passed": true,
+      "sources": [
+        "https://learn.chatgpt.com/docs/customization/overview",
+        "https://code.claude.com/docs/en/skills"
+      ],
+      "images": [
+        "publish/telegram-media/2026-12-27_skills_infographic.jpg"
+      ],
+      "publication_card": {
+        "rubric": "Практическое применение ИИ",
+        "audience": "специалисты и предприниматели, которые работают с AI-агентами",
+        "problem": "повторяющиеся инструкции приходится заново объяснять агенту в каждой задаче",
+        "goal": "показать, как вынести повторяемый процесс в Skill",
+        "format": "telegram_post",
+        "key_idea": "Skill подключает подробную инструкцию только тогда, когда она нужна",
+        "benefit": "читатель сможет оформить свой повторяемый процесс как Skill",
+        "cta": "сохраните каркас Skill и попробуйте описать один свой процесс",
+        "sources": [
+          "https://learn.chatgpt.com/docs/customization/overview",
+          "https://code.claude.com/docs/en/skills"
+        ],
+        "cover_required": true,
+        "carousel_slides": 1,
+        "video_allowed": false,
+        "repeats_checked": "Кросс-пост из VK от 27.12.2026, в Telegram ранее не публиковался"
+      },
+      "text": "Каждый раз заново объясняешь агенту, как делать ревью, писать тесты или оформлять коммиты? Вынеси повторяемый процесс в Skill\n\nSkill - это папка с инструкцией SKILL.md и, при необходимости, примерами, справочниками и скриптами. В начале агент видит описание и решает, подходит ли навык к задаче; подробная инструкция подгружается, когда навык действительно нужен\n\nМинимальный каркас:\n1. name: короткое имя навыка\n2. description: в каких случаях его применять\n3. SKILL.md: четкая последовательность действий\n4. references/ и scripts/: только если они реально нужны\n\nПрактическое правило: если инструкция нужна почти всегда, положи короткие правила в AGENTS.md или CLAUDE.md. Если это отдельный повторяемый процесс, оформи Skill\n\nДокументация: https://learn.chatgpt.com/docs/customization/overview и https://code.claude.com/docs/en/skills\n\n#ИИ #AIагенты #Skills #Codex #Claude"
+    },
+    {
+      "id": "tg-post-2026-12-28-token-saving",
+      "date": "2026-12-28",
+      "time_msk": "09:17",
+      "scheduled_at": "2026-12-28T09:17:00+03:00",
+      "title": "Как экономить токены: не загружай весь проект в каждый запрос",
+      "format": "telegram_post",
+      "rubric": "Практическое применение ИИ",
+      "status": "approved",
+      "publication_mode": "production",
+      "test_only": false,
+      "approved_by_owner": true,
+      "quality_gate_passed": true,
+      "sources": [
+        "https://learn.chatgpt.com/docs/customization/overview",
+        "https://code.claude.com/docs/en/features-overview"
+      ],
+      "images": [
+        "publish/telegram-media/2026-12-28_context_budget_infographic.jpg"
+      ],
+      "publication_card": {
+        "rubric": "Практическое применение ИИ",
+        "audience": "специалисты и предприниматели, которые работают с AI-агентами",
+        "problem": "агент читает лишние файлы и расходует контекст",
+        "goal": "дать простой порядок работы, который снижает расход контекста",
+        "format": "telegram_post",
+        "key_idea": "нужно управлять объемом контекста, а не просто урезать ответы модели",
+        "benefit": "читатель сможет сократить лишние чтения и расход токенов",
+        "cta": "сохраните порядок действий и проверьте его на следующей задаче",
+        "sources": [
+          "https://learn.chatgpt.com/docs/customization/overview",
+          "https://code.claude.com/docs/en/features-overview"
+        ],
+        "cover_required": true,
+        "carousel_slides": 1,
+        "video_allowed": false,
+        "repeats_checked": "Кросс-пост из VK от 28.12.2026, в Telegram ранее не публиковался"
+      },
+      "text": "Один из самых простых способов сократить расход контекста: перестать просить агента читать вообще все\n\nПопробуй такой порядок:\n1. Сначала попроси кратко изучить структуру проекта\n2. Назови конкретную задачу и ожидаемый результат\n3. Попроси открыть только файлы, связанные с задачей\n4. Большие логи фильтруй по ошибке, времени или компоненту\n5. Повторяемые инструкции вынеси в короткий AGENTS.md, а длинные процедуры в Skills\n6. После большого этапа попроси сохранить краткое резюме: что изменено, что проверено, какие файлы важны\n\nНе экономь на проверках: дешевый запрос, который приводит к неверному изменению, обходится дороже\n\nГлавная идея: управлять объемом нужного контекста, а не просто урезать ответы модели\n\n#Токены #AI #Codex #ClaudeCode #Лайфхаки"
+    },
+    {
+      "id": "tg-post-2026-12-29-agents-md",
+      "date": "2026-12-29",
+      "time_msk": "09:17",
+      "scheduled_at": "2026-12-29T09:17:00+03:00",
+      "title": "AGENTS.md в Codex: один файл, который задает правила проекта",
+      "format": "telegram_post",
+      "rubric": "Практическое применение ИИ",
+      "status": "approved",
+      "publication_mode": "production",
+      "test_only": false,
+      "approved_by_owner": true,
+      "quality_gate_passed": true,
+      "sources": [
+        "https://learn.chatgpt.com/docs/agent-configuration/agents-md"
+      ],
+      "images": [
+        "publish/telegram-media/2026-12-29_agents_md_infographic.jpg",
+        "publish/telegram-media/2026-12-29_agents_md_infographic_2.jpg",
+        "publish/telegram-media/2026-12-29_agents_md_infographic_3.jpg"
+      ],
+      "publication_card": {
+        "rubric": "Практическое применение ИИ",
+        "audience": "разработчики и специалисты, которые работают с Codex",
+        "problem": "Codex забывает команды запуска, структуру проекта и правила разработки",
+        "goal": "показать, что положить в AGENTS.md и как держать файл компактным",
+        "format": "telegram_post",
+        "key_idea": "AGENTS.md задает правила проекта, а длинные процедуры лучше вынести в Skills",
+        "benefit": "читатель сможет собрать компактный AGENTS.md для своего репозитория",
+        "cta": "сохраните шаблон и добавьте AGENTS.md в свой проект",
+        "sources": [
+          "https://learn.chatgpt.com/docs/agent-configuration/agents-md"
+        ],
+        "cover_required": true,
+        "carousel_slides": 3,
+        "video_allowed": false,
+        "repeats_checked": "Кросс-пост из VK от 29.12.2026, в Telegram ранее не публиковался"
+      },
+      "text": "Если Codex каждый раз забывает команды запуска, структуру проекта и правила разработки, добавь AGENTS.md в репозиторий\n\nЧто туда положить:\n• краткую архитектуру и расположение важных папок\n• команды install, test, lint и build\n• стиль кода и соглашения проекта\n• ограничения: что нельзя менять и какие действия запрещены\n• критерии готовности задачи\n\nДержи файл компактным. Не превращай его в энциклопедию: длинные процедуры лучше вынести в Skills, а специфичные правила ближе к соответствующим папкам\n\nБазовый шаблон: «Перед изменениями изучи релевантные файлы. Составь план. После изменений запусти указанные тесты. В отчете перечисли измененные файлы и фактические результаты проверок»\n\nОфициально: https://learn.chatgpt.com/docs/agent-configuration/agents-md\n\n#Codex #AGENTSmd #Разработка #ИИ"
+    },
+    {
+      "id": "tg-post-2026-12-30-claude-md-skill",
+      "date": "2026-12-30",
+      "time_msk": "09:17",
+      "scheduled_at": "2026-12-30T09:17:00+03:00",
+      "title": "CLAUDE.md или Skill: что куда складывать в Claude Code",
+      "format": "telegram_post",
+      "rubric": "Практическое применение ИИ",
+      "status": "approved",
+      "publication_mode": "production",
+      "test_only": false,
+      "approved_by_owner": true,
+      "quality_gate_passed": true,
+      "sources": [
+        "https://code.claude.com/docs/en/features-overview",
+        "https://code.claude.com/docs/en/skills"
+      ],
+      "images": [
+        "publish/telegram-media/2026-12-30_claude_md_skill_infographic.jpg"
+      ],
+      "publication_card": {
+        "rubric": "Практическое применение ИИ",
+        "audience": "разработчики и специалисты, которые работают с Claude Code",
+        "problem": "инструкции для Claude Code складываются в один огромный CLAUDE.md",
+        "goal": "объяснить, что хранить в CLAUDE.md, а что выносить в Skill",
+        "format": "telegram_post",
+        "key_idea": "постоянный контекст остается в CLAUDE.md, отдельные сценарии уходят в Skill",
+        "benefit": "читатель сможет разделить постоянные правила и отдельные сценарии",
+        "cta": "сохраните простое правило и наведите порядок в своих инструкциях",
+        "sources": [
+          "https://code.claude.com/docs/en/features-overview",
+          "https://code.claude.com/docs/en/skills"
+        ],
+        "cover_required": true,
+        "carousel_slides": 1,
+        "video_allowed": false,
+        "repeats_checked": "Кросс-пост из VK от 30.12.2026, в Telegram ранее не публиковался"
+      },
+      "text": "Не складывай все инструкции Claude Code в один огромный CLAUDE.md. Раздели их по тому, когда они нужны\n\nCLAUDE.md: постоянный контекст проекта. Архитектура, команды, стиль кода, важные ограничения\n\nSkill: отдельный сценарий, который нужен не в каждой задаче. Ревью PR, подготовка релиза, миграция базы, анализ логов. Его подробное содержимое загружается по необходимости\n\nПростая проверка:\n- «Всегда соблюдай это правило»: CLAUDE.md\n- «Когда делаешь релиз, выполни эти 12 шагов»: Skill\n\nТак постоянный контекст остается компактным, а подробные инструкции не занимают место без необходимости\n\nДокументация: https://code.claude.com/docs/en/features-overview и https://code.claude.com/docs/en/skills\n\n#ClaudeCode #Skills #Контекст #AI"
     }
   ]
 }
