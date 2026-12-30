@@ -13,21 +13,70 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 from typing import Any
 
-from .quality_gate import (
-    BLOCKED_TERMS,
-    CARD_REQUIRED_FIELDS,
-    FORBIDDEN_FORMATS,
-    RUBRIC_TARGETS,
-    TEXT_MIN_POST,
-    TITLE_CLICKBAIT_RE,
-    has_video_focus,
-    humanizer_violations,
-    is_https_url,
-)
+from .quality_gate import BLOCKED_TERMS
+
+try:
+    from .quality_gate import (
+        CARD_REQUIRED_FIELDS,
+        FORBIDDEN_FORMATS,
+        RUBRIC_TARGETS,
+        TEXT_MIN_POST,
+        TITLE_CLICKBAIT_RE,
+        has_video_focus,
+        humanizer_violations,
+        is_https_url,
+    )
+except ImportError:  # committed base gate may not expose the VK migration helpers yet
+    RUBRIC_TARGETS = {
+        "Практическое применение ИИ": {"share_percent": 30, "per_20": 6},
+        "Новости и новые инструменты": {"share_percent": 20, "per_20": 4},
+        "Заработок и AI-бизнес": {"share_percent": 20, "per_20": 4},
+        "Обучение и инструкции": {"share_percent": 15, "per_20": 3},
+        "Эксперименты и развлечения": {"share_percent": 10, "per_20": 2},
+        "Безопасность и аналитика": {"share_percent": 5, "per_20": 1},
+    }
+    FORBIDDEN_FORMATS = {"short_video", "video", "clip", "reels", "shorts", "reel"}
+    FORBIDDEN_CHARS = ("\u2014", "\u2013", "\u0451", "\u0401")
+    VIDEO_FOCUS_RE = re.compile(
+        r"(?i)(?:\bвидео\w*|\bклип\w*|\bрилс\w*|\breels?\b|\bshorts?\b|"
+        r"\bвидеомонтаж\w*|\bвидеосценари\w*|\bозвучк\w*|\bзапис[ьи]\s+экрана)"
+    )
+    MARKDOWN_LINK_RE = re.compile(r"\[[^\]]+\]\([^)]+\)")
+    TITLE_CLICKBAIT_RE = re.compile(
+        r"(?i)(шок!|вы не поверите|срочно!!|100%\s*гарант|секрет,\s*который)"
+    )
+    CARD_REQUIRED_FIELDS = (
+        "rubric", "audience", "problem", "goal", "format",
+        "key_idea", "benefit", "cta", "sources",
+    )
+    TEXT_MIN_POST = 300
+
+    def humanizer_violations(text: str, check_markdown: bool = True) -> list[str]:
+        text = str(text or "")
+        reasons: list[str] = []
+        for ch in FORBIDDEN_CHARS:
+            if ch in text:
+                label = "длинное тире" if ch in "\u2014\u2013" else "буква ё/Ё"
+                if f"Хуманайзер: {label}" not in reasons:
+                    reasons.append(f"Хуманайзер: {label}")
+        for i, line in enumerate(text.replace("\r\n", "\n").split("\n"), 1):
+            if line.rstrip().strip() and line.rstrip().endswith("."):
+                reasons.append(f"Хуманайзер: точка в конце строки {i}")
+                break
+        if check_markdown and ("**" in text or MARKDOWN_LINK_RE.search(text)):
+            reasons.append("Хуманайзер/формат: markdown-разметка в VK-тексте")
+        return reasons
+
+    def is_https_url(value) -> bool:
+        return isinstance(value, str) and value.startswith("https://") and len(value) > 10
+
+    def has_video_focus(text) -> bool:
+        return bool(VIDEO_FOCUS_RE.search(str(text or "")))
 from .telegram_publisher import (
     ALLOWED_PARSE_MODES,
     MAX_CAPTION_LENGTH,
