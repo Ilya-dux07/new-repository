@@ -31,6 +31,14 @@
       "scheduled_at": "2026-12-29T09:17:00+03:00",
       "attachment": "photo-244563382_457239032",
       "verification": "wall.post_acknowledged"
+    },
+    "ai-practice-claude-skills-2026-12-30": {
+      "post_id": 13,
+      "url": "https://vk.ru/wall-244563382_13",
+      "published_at_unix": 1798611176,
+      "scheduled_at": "2026-12-30T09:17:00+03:00",
+      "attachment": "photo-244563382_457239049",
+      "verification": "wall.post_acknowledged"
     }
   }
 }
