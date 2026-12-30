@@ -1,3 +1,17 @@
 {
-  "published": {}
+  "published": {
+    "tg-post-2026-12-26-agent-quality": {
+      "chat_id": "@AI_Training_Factory",
+      "message_id": 13,
+      "url": "https://t.me/AI_Training_Factory/13",
+      "published_at_unix": 1798633779,
+      "scheduled_at": "2026-12-30T15:25:00+03:00",
+      "format": "telegram_post",
+      "method": "sendPhoto",
+      "media": [
+        "publish/telegram-media/2026-12-26_agent_quality_infographic.jpg"
+      ],
+      "verification": "telegram_api_acknowledged"
+    }
+  }
 }
