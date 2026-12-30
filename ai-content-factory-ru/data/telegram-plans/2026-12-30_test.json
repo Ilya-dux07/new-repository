@@ -1,0 +1,223 @@
+{
+  "id": "telegram-plan-test-2026-12-30",
+  "week_start": "2027-01-04",
+  "week_end": "2027-01-10",
+  "timezone": "Europe/Moscow",
+  "channel_format": "telegram",
+  "publication_mode": "test_only",
+  "status": "test_only",
+  "test_only": true,
+  "auto_publish": false,
+  "publication_allowed": false,
+  "note": "Тестовый план адаптации контента под Telegram: форматы telegram_post и telegram_poll, лимиты Telegram, без видео. Не публиковать и не переводить в production без прямой просьбы владельца. В production-очередь элементы test_only не добавляются.",
+  "items": [
+    {
+      "id": "tg-post-2027-01-05-ai-letter",
+      "date": "2027-01-05",
+      "time_msk": "09:27",
+      "scheduled_at": "2027-01-05T09:27:00+03:00",
+      "title": "Письмо клиенту за 5 минут: как задать ИИ контекст и тон",
+      "format": "telegram_post",
+      "rubric": "Практическое применение ИИ",
+      "status": "draft_test_only",
+      "publication_mode": "test_only",
+      "test_only": true,
+      "approved_by_owner": false,
+      "quality_gate_passed": false,
+      "sources": [
+        "https://help.openai.com/en/articles/10032626-prompt-engineering-best-practices-for-chatgpt",
+        "https://ai.google.dev/gemini-api/docs/prompting-strategies"
+      ],
+      "seo": {
+        "primary_query": "как написать письмо клиенту с помощью ИИ",
+        "keywords": ["письмо клиенту", "запрос к ИИ", "тон письма", "контекст"]
+      },
+      "claims": [
+        {
+          "claim": "OpenAI советует формулировать запросы четко и конкретно, давать достаточно контекста и задавать тон описательными словами",
+          "type": "fact",
+          "source": "https://help.openai.com/en/articles/10032626-prompt-engineering-best-practices-for-chatgpt",
+          "checked_at": "2026-12-30",
+          "status": "confirmed"
+        },
+        {
+          "claim": "Google относит четкие инструкции, ограничения, формат ответа и добавление контекста к базовым приемам промптинга",
+          "type": "fact",
+          "source": "https://ai.google.dev/gemini-api/docs/prompting-strategies",
+          "checked_at": "2026-12-30",
+          "status": "confirmed"
+        },
+        {
+          "claim": "Пример запроса письма и правило сверять цифры и имена перед отправкой",
+          "type": "recommendation",
+          "source": "",
+          "checked_at": "2026-12-30",
+          "status": "editorial_advice"
+        }
+      ],
+      "publication_card": {
+        "rubric": "Практическое применение ИИ",
+        "audience": "предприниматели и специалисты, которые пишут клиентам и уже используют ИИ-чат",
+        "problem": "ИИ пишет общее письмо, потому что не знает ситуацию, тон и ограничения",
+        "goal": "получить рабочий черновик письма клиенту, который останется отредактировать",
+        "format": "telegram_post",
+        "key_idea": "Качество письма зависит не от длины промпта, а от контекста, тона и формата ответа",
+        "benefit": "читатель соберет понятный запрос и получит письмо в нужном тоне с первого или второго раза",
+        "cta": "Сохраните пост и попробуйте описать ситуацию в четырех строках перед следующим письмом",
+        "sources": [
+          "https://help.openai.com/en/articles/10032626-prompt-engineering-best-practices-for-chatgpt",
+          "https://ai.google.dev/gemini-api/docs/prompting-strategies"
+        ],
+        "cover_required": false,
+        "video_allowed": false,
+        "repeats_checked": "Сверено с vk-queue.json и тестовым планом VK: тема письма клиенту не повторяет пилотные материалы; формат адаптирован под Telegram без изображений"
+      },
+      "text": "Пустой чат с ИИ часто выдает письмо, которое стыдно отправить клиенту\nПричина обычно не в модели, а в запросе: в нем нет ситуации, тона и границ\nЧтобы получить рабочий черновик, хватит четырех вводных\n\nЧто указать перед запросом\n1. Кто клиент и что произошло: коротко, без лишних деталей\n2. Какой тон нужен: спокойный, деловой, дружелюбный или извиняющийся\n3. Что должно быть в письме: сроки, сумма, следующий шаг\n4. Чего писать нельзя: обещания скидки, юридические формулировки, давление\n\nПример запроса\nТы помощник по переписке с клиентами. Напиши письмо клиенту, который ждет заказ на два дня дольше срока. Тон спокойный и честный. В письме: извинение, новая дата доставки, вариант возврата предоплаты. Без обещаний скидки. Объем до 120 слов\n\nВажный предел: ИИ не знает фактов, которых нет в вашем запросе, и может придумать дату или условие\nПеред отправкой сверьте цифры, имена и обязательства, а данные клиента замените на условные\nРуководства OpenAI, Google и Anthropic сходятся в одном: конкретика, контекст и заданный формат работают лучше общей просьбы написать красиво\n\nСохраните пост и попробуйте описать ситуацию в четырех строках перед следующим письмом\n\nИсточники:\nhttps://help.openai.com/en/articles/10032626-prompt-engineering-best-practices-for-chatgpt\nhttps://ai.google.dev/gemini-api/docs/prompting-strategies"
+    },
+    {
+      "id": "tg-poll-2027-01-06-prompt-parts",
+      "date": "2027-01-06",
+      "time_msk": "09:27",
+      "scheduled_at": "2027-01-06T09:27:00+03:00",
+      "title": "Что чаще всего забываете указать в запросе к ИИ",
+      "format": "telegram_poll",
+      "rubric": "Обучение и инструкции",
+      "status": "draft_test_only",
+      "publication_mode": "test_only",
+      "test_only": true,
+      "approved_by_owner": false,
+      "quality_gate_passed": false,
+      "sources": [
+        "https://help.openai.com/en/articles/10032626-prompt-engineering-best-practices-for-chatgpt",
+        "https://ai.google.dev/gemini-api/docs/prompting-strategies"
+      ],
+      "seo": {
+        "primary_query": "что указать в запросе к ИИ",
+        "keywords": ["промпт", "тон", "формат ответа", "опрос"]
+      },
+      "claims": [
+        {
+          "claim": "OpenAI относит четкость, конкретику и достаточный контекст к лучшим практикам запросов",
+          "type": "fact",
+          "source": "https://help.openai.com/en/articles/10032626-prompt-engineering-best-practices-for-chatgpt",
+          "checked_at": "2026-12-30",
+          "status": "confirmed"
+        },
+        {
+          "claim": "Google советует задавать четкие инструкции, ограничения и формат ответа",
+          "type": "fact",
+          "source": "https://ai.google.dev/gemini-api/docs/prompting-strategies",
+          "checked_at": "2026-12-30",
+          "status": "confirmed"
+        },
+        {
+          "claim": "Опрос для самопроверки навыка формулировать запрос",
+          "type": "recommendation",
+          "source": "",
+          "checked_at": "2026-12-30",
+          "status": "editorial_advice"
+        }
+      ],
+      "publication_card": {
+        "rubric": "Обучение и инструкции",
+        "audience": "новички и специалисты, которые регулярно работают с ИИ-чатами",
+        "problem": "в запросе часто пропускают тон, формат ответа, аудиторию или ограничения",
+        "goal": "помочь читателю заметить свой пропуск и выбрать один пункт для улучшения запроса",
+        "format": "telegram_poll",
+        "key_idea": "Один простой вопрос показывает, какого элемента чаще всего не хватает в запросе",
+        "benefit": "читатель поймет, какой пункт добавить в личный шаблон запроса первым",
+        "cta": "Выберите вариант в опросе и проверьте свой следующий запрос",
+        "sources": [
+          "https://help.openai.com/en/articles/10032626-prompt-engineering-best-practices-for-chatgpt",
+          "https://ai.google.dev/gemini-api/docs/prompting-strategies"
+        ],
+        "cover_required": false,
+        "video_allowed": false,
+        "repeats_checked": "Сверено с тестовым планом VK и Telegram: опрос развивает тему четырех частей запроса, но не дублирует текст поста про письмо клиенту"
+      },
+      "poll": {
+        "question": "Что чаще всего забываете указать в запросе к ИИ?",
+        "options": ["Тон", "Формат ответа", "Аудиторию", "Ограничения"],
+        "type": "regular",
+        "is_anonymous": true,
+        "allows_multiple_answers": false,
+        "allows_revoting": false,
+        "shuffle_options": false,
+        "open_period": 86400
+      },
+      "text": "Что чаще всего забываете указать, когда просите ИИ выполнить задачу? Короткий опрос для самопроверки\nВ прошлом посте разобрали письмо клиенту, а здесь можно проверить свой типичный запрос\nВыберите один вариант, который чаще всего пропускаете: тон, формат ответа, аудиторию или ограничения\nРезультат поможет понять, какой пункт добавить в личный шаблон запроса первым\nОпрос анонимный, голосовать можно один раз\nЕсли хотите, пришлите пример обезличенного запроса в комментариях: без имен, контактов и других персональных данных"
+    },
+    {
+      "id": "tg-post-2027-01-07-prompt-four-parts",
+      "date": "2027-01-07",
+      "time_msk": "09:27",
+      "scheduled_at": "2027-01-07T09:27:00+03:00",
+      "title": "Промпт из четырех частей: роль, задача, контекст, формат",
+      "format": "telegram_post",
+      "rubric": "Обучение и инструкции",
+      "status": "draft_test_only",
+      "publication_mode": "test_only",
+      "test_only": true,
+      "approved_by_owner": false,
+      "quality_gate_passed": false,
+      "sources": [
+        "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+        "https://ai.google.dev/gemini-api/docs/prompting-strategies",
+        "https://help.openai.com/en/articles/10032626-prompt-engineering-best-practices-for-chatgpt"
+      ],
+      "seo": {
+        "primary_query": "как составить промпт для ИИ",
+        "keywords": ["промпт", "роль", "контекст", "формат ответа", "инструкция"]
+      },
+      "claims": [
+        {
+          "claim": "Anthropic рекомендует прямо и конкретно формулировать задачу, задавать роль в системной инструкции и явно указывать желаемый формат вывода",
+          "type": "fact",
+          "source": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+          "checked_at": "2026-12-30",
+          "status": "confirmed"
+        },
+        {
+          "claim": "Google советует давать четкие инструкции, ограничения, добавлять контекст и задавать формат ответа",
+          "type": "fact",
+          "source": "https://ai.google.dev/gemini-api/docs/prompting-strategies",
+          "checked_at": "2026-12-30",
+          "status": "confirmed"
+        },
+        {
+          "claim": "OpenAI относит к лучшим практикам четкость, конкретику и достаточный контекст запроса",
+          "type": "fact",
+          "source": "https://help.openai.com/en/articles/10032626-prompt-engineering-best-practices-for-chatgpt",
+          "checked_at": "2026-12-30",
+          "status": "confirmed"
+        },
+        {
+          "claim": "Пример запроса про контекстное окно и вывод о том, что схема не гарантирует точность фактов",
+          "type": "recommendation",
+          "source": "",
+          "checked_at": "2026-12-30",
+          "status": "editorial_advice"
+        }
+      ],
+      "publication_card": {
+        "rubric": "Обучение и инструкции",
+        "audience": "новички, которые только учатся работать с ИИ-чатами",
+        "problem": "запросы получаются расплывчатыми, ответы приходится переделывать",
+        "goal": "собрать понятный запрос по простой схеме из четырех частей",
+        "format": "telegram_post",
+        "key_idea": "Роль, задача, контекст и формат ответа делают запрос конкретным",
+        "benefit": "читатель сможет переписать свой типовой запрос и получить более точный ответ",
+        "cta": "Сохраните схему и проверьте по ней один свой запрос",
+        "sources": [
+          "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+          "https://ai.google.dev/gemini-api/docs/prompting-strategies",
+          "https://help.openai.com/en/articles/10032626-prompt-engineering-best-practices-for-chatgpt"
+        ],
+        "cover_required": false,
+        "video_allowed": false,
+        "repeats_checked": "Сверено с тестовым планом VK и Telegram: тема четырех частей запроса не повторяет письмо клиенту и опрос; формат адаптирован под Telegram без изображений"
+      },
+      "text": "Если ИИ отвечает не то, проблема часто не в модели, а в запросе\nПроверьте его по четырем пунктам: роль, задача, контекст, формат ответа\n\n1. Роль. Кем должен быть помощник: редактором, репетитором, аналитиком\n2. Задача. Что нужно сделать: объяснить, сравнить, составить список\n3. Контекст. Для кого текст, какая ситуация, какие ограничения и примеры\n4. Формат. Таблица, список из пяти пунктов, письмо до 100 слов\n\nПример\nВместо «объясни нейросети» напишите: «Ты терпеливый преподаватель. Объясни новичку, что такое контекстное окно модели. Приведи аналогию и три примера. Ответ до 120 слов, без сложных терминов»\nТакой запрос задает границы и снижает число пустых ответов\n\nОграничение: схема не гарантирует точность фактов\nПроверяйте цифры, даты и ссылки по первичным источникам, а роль и формат подбирайте под свою задачу\nРуководства Anthropic, Google и OpenAI советуют прямо формулировать задачу, добавлять контекст и явно задавать формат ответа\n\nСохраните схему и проверьте по ней один свой запрос\n\nИсточники:\nhttps://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices\nhttps://ai.google.dev/gemini-api/docs/prompting-strategies\nhttps://help.openai.com/en/articles/10032626-prompt-engineering-best-practices-for-chatgpt"
+    }
+  ]
+}

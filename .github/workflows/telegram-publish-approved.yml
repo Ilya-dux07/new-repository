@@ -1,0 +1,51 @@
+name: Telegram — scheduled approved posts
+
+on:
+  push:
+    paths:
+      - "ai-content-factory-ru/publish/telegram-queue.json"
+  workflow_dispatch:
+  schedule:
+    # 09:27 Moscow time (UTC+3); GitHub may delay scheduled runs.
+    - cron: "27 6 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: telegram-approved-publisher
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate publisher syntax
+        working-directory: ai-content-factory-ru
+        run: python -m py_compile factory/telegram_publisher.py
+      - name: Publish due approved posts
+        working-directory: ai-content-factory-ru
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHANNEL_ID: ${{ vars.TELEGRAM_CHANNEL_ID || secrets.TELEGRAM_CHANNEL_ID }}
+          TELEGRAM_CHANNEL_USERNAME: ${{ vars.TELEGRAM_CHANNEL_USERNAME }}
+        run: python -m factory.telegram_publisher
+      - name: Persist deduplication state
+        if: always()
+        run: |
+          if git diff --quiet -- ai-content-factory-ru/publish/telegram-published-state.json; then
+            echo "No publication state changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ai-content-factory-ru/publish/telegram-published-state.json
+          git commit -m "chore(telegram): persist verified publication state"
+          git push
