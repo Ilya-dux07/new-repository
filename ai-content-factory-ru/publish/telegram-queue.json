@@ -199,6 +199,162 @@
         "repeats_checked": "Кросс-пост из VK от 30.12.2026, в Telegram ранее не публиковался"
       },
       "text": "Не складывай все инструкции Claude Code в один огромный CLAUDE.md. Раздели их по тому, когда они нужны\n\nCLAUDE.md: постоянный контекст проекта. Архитектура, команды, стиль кода, важные ограничения\n\nSkill: отдельный сценарий, который нужен не в каждой задаче. Ревью PR, подготовка релиза, миграция базы, анализ логов. Его подробное содержимое загружается по необходимости\n\nПростая проверка:\n- «Всегда соблюдай это правило»: CLAUDE.md\n- «Когда делаешь релиз, выполни эти 12 шагов»: Skill\n\nТак постоянный контекст остается компактным, а подробные инструкции не занимают место без необходимости\n\nДокументация: https://code.claude.com/docs/en/features-overview и https://code.claude.com/docs/en/skills\n\n#ClaudeCode #Skills #Контекст #AI"
+    },
+    {
+      "id": "tg-post-2026-12-31-agent-design",
+      "date": "2026-12-31",
+      "time_msk": "09:17",
+      "scheduled_at": "2026-12-31T09:17:00+03:00",
+      "title": "Свой AI-агент: начни не с модели, а с четкой задачи",
+      "format": "telegram_post",
+      "rubric": "Практическое применение ИИ",
+      "status": "approved",
+      "publication_mode": "production",
+      "test_only": false,
+      "approved_by_owner": true,
+      "quality_gate_passed": true,
+      "sources": [
+        "https://learn.chatgpt.com/docs/customization/overview",
+        "https://code.claude.com/docs/en/overview"
+      ],
+      "images": [
+        "publish/telegram-media/2026-12-31_agent_design_infographic.jpg"
+      ],
+      "publication_card": {
+        "rubric": "Практическое применение ИИ",
+        "audience": "специалисты и предприниматели, которые хотят создать своего AI-агента",
+        "problem": "новичок начинает с выбора модели и не описывает задачу агента",
+        "goal": "показать шесть пунктов описания работы агента до выбора модели",
+        "format": "telegram_post",
+        "key_idea": "сначала цель, данные, инструменты, границы, проверка и ошибки, потом модель",
+        "benefit": "читатель сможет описать первого узкого агента и не перегружать его инструментами",
+        "cta": "сохраните схему и опишите один сценарий для своего агента",
+        "sources": [
+          "https://learn.chatgpt.com/docs/customization/overview",
+          "https://code.claude.com/docs/en/overview"
+        ],
+        "cover_required": true,
+        "carousel_slides": 1,
+        "video_allowed": false,
+        "repeats_checked": "Кросс-пост из VK от 31.12.2026, в Telegram ранее не публиковался"
+      },
+      "text": "Хочешь создать своего AI-агента? Не начинай с выбора самой мощной модели. Сначала опиши работу, которую агент должен выполнять\n\nРабочая схема:\n1. Цель - один измеримый результат\n2. Входные данные - что агент получает и в каком формате\n3. Инструменты - какие файлы, API или команды ему действительно нужны\n4. Границы - что запрещено делать без человека\n5. Проверка - как понять, что задача выполнена правильно\n6. Ошибки - что делать, если данных не хватает или инструмент недоступен\n\nДля первого прототипа достаточно одного узкого сценария и минимального набора инструментов. Добавляй автономность постепенно: сначала чтение, потом подготовка изменений, затем ограниченные действия\n\nАгент без критериев результата - это просто чат с доступом к инструментам\n\n#AIагент #Автоматизация #LLM #Разработка"
+    },
+    {
+      "id": "tg-post-2027-01-01-mcp-vs-skills",
+      "date": "2027-01-01",
+      "time_msk": "09:17",
+      "scheduled_at": "2027-01-01T09:17:00+03:00",
+      "title": "MCP и Skills: не одно и то же. Вот простое различие",
+      "format": "telegram_post",
+      "rubric": "Практическое применение ИИ",
+      "status": "approved",
+      "publication_mode": "production",
+      "test_only": false,
+      "approved_by_owner": true,
+      "quality_gate_passed": true,
+      "sources": [
+        "https://learn.chatgpt.com/docs/customization/overview",
+        "https://code.claude.com/docs/en/overview"
+      ],
+      "images": [
+        "publish/telegram-media/2027-01-01_mcp_vs_skills_infographic.jpg"
+      ],
+      "publication_card": {
+        "rubric": "Практическое применение ИИ",
+        "audience": "разработчики и специалисты, которые настраивают AI-агентов",
+        "problem": "MCP и Skills часто путают и не понимают разницу",
+        "goal": "объяснить, что Skill задает процедуру, а MCP подключает внешние инструменты и данные",
+        "format": "telegram_post",
+        "key_idea": "Skill - пошаговая инструкция, MCP - способ доступа к внешним системам",
+        "benefit": "читатель сможет понять, что вынести в Skill и когда подключать MCP",
+        "cta": "сохраните простое различие и проверьте им свою схему агента",
+        "sources": [
+          "https://learn.chatgpt.com/docs/customization/overview",
+          "https://code.claude.com/docs/en/overview"
+        ],
+        "cover_required": true,
+        "carousel_slides": 1,
+        "video_allowed": false,
+        "repeats_checked": "Кросс-пост из VK от 01.01.2027, в Telegram ранее не публиковался"
+      },
+      "text": "MCP и Skills часто упоминают рядом, но решают разные задачи\n\nSkill объясняет агенту, КАК выполнить повторяемый процесс: например, проверить PR по чек-листу или подготовить релиз\n\nMCP подключает агента к ВНЕШНИМ инструментам и данным: например, к трекеру задач, базе знаний или внутреннему API\n\nПример вместе:\n- Skill содержит шаги «найди задачу, проверь критерии, подготовь отчет»\n- MCP дает доступ к трекеру, чтобы прочитать задачу и обновить ее статус\n\nЗапомни: Skill - процедура и экспертиза; MCP - способ взаимодействовать с внешними системами. Они дополняют друг друга\n\nДокументация: https://learn.chatgpt.com/docs/customization/overview и https://code.claude.com/docs/en/overview\n\n#MCP #Skills #AIагенты #Автоматизация"
+    },
+    {
+      "id": "tg-post-2027-01-02-progressive-context",
+      "date": "2027-01-02",
+      "time_msk": "09:17",
+      "scheduled_at": "2027-01-02T09:17:00+03:00",
+      "title": "Progressive disclosure: как не забивать контекст агента инструкциями",
+      "format": "telegram_post",
+      "rubric": "Практическое применение ИИ",
+      "status": "approved",
+      "publication_mode": "production",
+      "test_only": false,
+      "approved_by_owner": true,
+      "quality_gate_passed": true,
+      "sources": [
+        "https://learn.chatgpt.com/docs/build-skills"
+      ],
+      "images": [
+        "publish/telegram-media/2027-01-02_progressive_context_infographic.jpg"
+      ],
+      "publication_card": {
+        "rubric": "Практическое применение ИИ",
+        "audience": "разработчики и специалисты, которые собирают инструкции для AI-агентов",
+        "problem": "большие наборы инструкций перегружают контекст агента",
+        "goal": "объяснить принцип progressive disclosure и три уровня знаний",
+        "format": "telegram_post",
+        "key_idea": "агент сначала видит краткое описание навыка, а подробности читает только при необходимости",
+        "benefit": "читатель сможет разложить инструкции по уровням и сэкономить контекст",
+        "cta": "сохраните три уровня и проверьте структуру своих материалов",
+        "sources": [
+          "https://learn.chatgpt.com/docs/build-skills"
+        ],
+        "cover_required": true,
+        "carousel_slides": 1,
+        "video_allowed": false,
+        "repeats_checked": "Кросс-пост из VK от 02.01.2027, в Telegram ранее не публиковался"
+      },
+      "text": "Полезный принцип для больших наборов инструкций - progressive disclosure, или постепенное раскрытие контекста\n\nВместо того чтобы загружать агенту десятки страниц сразу, раздели знания на уровни:\n1. Короткое описание навыка - чтобы агент мог понять, подходит ли он к задаче\n2. Основной SKILL.md - конкретный рабочий процесс\n3. Дополнительные справочники и примеры - только когда они понадобятся\n\nТак агент сначала выбирает нужный инструмент по описанию, а затем читает подробности. Это помогает не расходовать контекст на инструкции, которые не относятся к текущей задаче\n\nНе прячь критичные правила безопасности в редко загружаемые файлы: обязательные ограничения должны быть доступны всегда\n\nПодробнее: https://learn.chatgpt.com/docs/build-skills\n\n#Контекст #Токены #Skills #Codex #AI"
+    },
+    {
+      "id": "tg-post-2027-01-03-agent-schedule",
+      "date": "2027-01-03",
+      "time_msk": "09:17",
+      "scheduled_at": "2027-01-03T09:17:00+03:00",
+      "title": "AI-агент по расписанию: как автоматизировать рутину без сервера",
+      "format": "telegram_post",
+      "rubric": "Практическое применение ИИ",
+      "status": "approved",
+      "publication_mode": "production",
+      "test_only": false,
+      "approved_by_owner": true,
+      "quality_gate_passed": true,
+      "sources": [
+        "https://docs.github.com/en/actions/reference/events-that-trigger-workflows#schedule"
+      ],
+      "images": [
+        "publish/telegram-media/2027-01-03_agent_schedule_infographic.jpg"
+      ],
+      "publication_card": {
+        "rubric": "Практическое применение ИИ",
+        "audience": "специалисты и предприниматели, которые хотят автоматизировать рутинные задачи",
+        "problem": "для регулярного запуска агента не хочется держать компьютер включенным",
+        "goal": "показать, как использовать GitHub Actions и пять правил надежной автоматизации",
+        "format": "telegram_post",
+        "key_idea": "расписание в GitHub Actions требует запаса по времени, явного часового пояса, секретов, идемпотентности и понятных ошибок",
+        "benefit": "читатель сможет собрать надежный регулярный запуск без своего сервера",
+        "cta": "сохраните пять правил и проверьте свою автоматизацию",
+        "sources": [
+          "https://docs.github.com/en/actions/reference/events-that-trigger-workflows#schedule"
+        ],
+        "cover_required": true,
+        "carousel_slides": 1,
+        "video_allowed": false,
+        "repeats_checked": "Кросс-пост из Notion-календаря на 03.01.2027, в Telegram ранее не публиковался"
+      },
+      "text": "Хочешь, чтобы AI-агент каждое утро проверял почту или публиковал пост без включенного компьютера? Для регулярных задач хватит GitHub Actions\n\nГлавное - не путать расписание с мгновенным запуском. Cron в GitHub Actions может задерживаться, а workflow идет на последнем коммите основной ветки. Закладывай запас по времени и не строй на расписании критичные операции\n\nПять правил надежной автоматизации:\n1. Запускай задачу не в начале часа: очередь больше, и старт могут отложить\n2. Задай часовой пояс явно - меньше шансов ошибиться с сезонным временем\n3. Храни ключи и токены только в Secrets, не в файлах репозитория\n4. Сделай идемпотентность: проверяй, не выполнено ли действие раньше\n5. Добавь отчет и понятные коды ошибок, чтобы сбой был виден, а не терялся в логах\n\nПроверка простая: если случайный запуск дважды ничего не ломает - автоматизация готова к работе\n\nИсточник: https://docs.github.com/en/actions/reference/events-that-trigger-workflows#schedule\n\n#GitHubActions #Автоматизация #AIагенты #Разработка #ИИ"
     }
   ]
 }
