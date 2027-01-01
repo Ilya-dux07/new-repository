@@ -47,6 +47,14 @@
       "scheduled_at": "2026-12-31T09:17:00+03:00",
       "attachment": "photo-244563382_457239053",
       "verification": "wall.post_acknowledged"
+    },
+    "ai-practice-mcp-vs-skills-2027-01-01": {
+      "post_id": 15,
+      "url": "https://vk.ru/wall-244563382_15",
+      "published_at_unix": 1798783632,
+      "scheduled_at": "2027-01-01T09:17:00+03:00",
+      "attachment": "photo-244563382_457239057",
+      "verification": "wall.post_acknowledged"
     }
   }
 }
