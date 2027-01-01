@@ -84,6 +84,19 @@
         "publish/telegram-media/2026-12-31_agent_design_infographic.jpg"
       ],
       "verification": "telegram_api_acknowledged"
+    },
+    "tg-post-2027-01-01-mcp-vs-skills": {
+      "chat_id": "@AI_Training_Factory",
+      "message_id": 21,
+      "url": "https://t.me/AI_Training_Factory/21",
+      "published_at_unix": 1798816406,
+      "scheduled_at": "2027-01-01T09:17:00+03:00",
+      "format": "telegram_post",
+      "method": "sendPhoto",
+      "media": [
+        "publish/telegram-media/2027-01-01_mcp_vs_skills_infographic.jpg"
+      ],
+      "verification": "telegram_api_acknowledged"
     }
   }
 }
