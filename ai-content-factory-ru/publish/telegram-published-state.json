@@ -97,6 +97,19 @@
         "publish/telegram-media/2027-01-01_mcp_vs_skills_infographic.jpg"
       ],
       "verification": "telegram_api_acknowledged"
+    },
+    "tg-post-2027-01-02-progressive-context": {
+      "chat_id": "@AI_Training_Factory",
+      "message_id": 22,
+      "url": "https://t.me/AI_Training_Factory/22",
+      "published_at_unix": 1798874677,
+      "scheduled_at": "2027-01-02T09:17:00+03:00",
+      "format": "telegram_post",
+      "method": "sendPhoto",
+      "media": [
+        "publish/telegram-media/2027-01-02_progressive_context_infographic.jpg"
+      ],
+      "verification": "telegram_api_acknowledged"
     }
   }
 }
