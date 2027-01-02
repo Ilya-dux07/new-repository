@@ -55,6 +55,14 @@
       "scheduled_at": "2027-01-01T09:17:00+03:00",
       "attachment": "photo-244563382_457239057",
       "verification": "wall.post_acknowledged"
+    },
+    "ai-practice-progressive-context-2027-01-02": {
+      "post_id": 16,
+      "url": "https://vk.ru/wall-244563382_16",
+      "published_at_unix": 1798870050,
+      "scheduled_at": "2027-01-02T09:17:00+03:00",
+      "attachment": "photo-244563382_457239058",
+      "verification": "wall.post_acknowledged"
     }
   }
 }
